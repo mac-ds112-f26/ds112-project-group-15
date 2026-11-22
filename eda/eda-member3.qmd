@@ -1,6 +1,5 @@
 
 ---
-<<<<<<< HEAD
 title: "Minna - Exploratory Data Analysis"
 ---
 
