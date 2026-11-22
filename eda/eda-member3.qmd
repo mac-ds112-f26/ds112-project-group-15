@@ -1,5 +1,100 @@
+
 ---
-title: "Member 3 First Name & Last Name Initial"
+<<<<<<< HEAD
+title: "Minna - Exploratory Data Analysis"
 ---
 
-Your exploratory data analysis of the team datasets go here.
+##question: How does age affect animal adoption at the Long Beach animal shelter?
+
+```{r}
+library(tidyverse)
+
+longbeach <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv")
+
+animals <- longbeach |>
+  filter(animal_type %in% c("cat", "dog"),
+         !is.na(dob),
+         !is.na(intake_date),
+         !is.na(outcome_type)) |>
+  mutate(age = as.numeric(intake_date - dob) / 365) |>
+  filter(age >= 0) |>
+  mutate(age_group = case_when(
+    age < 1 ~ "Under 1",
+    age < 3 ~ "1-2",
+    age < 7 ~ "3-6",
+    TRUE ~ "7+"
+  ))
+```
+
+## 1. Adoption Rates by Age
+
+First, I wanted to explore whether animals of different ages have different adoption rates.
+
+```{r}
+age_adoption <- animals |>
+  count(age_group, outcome_type) |>
+  group_by(age_group) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+age_adoption
+
+ggplot(age_adoption, aes(x = age_group, y = percent)) +
+  geom_col() +
+  labs(
+    title = "Adoption Rates by Age",
+    x = "Age Group",
+    y = "Adoption Rate (%)"
+  )
+```
+
+## 2. Does Animal Type Matter?
+
+Next, I wanted to see whether the relationship between age and adoption is different for cats and dogs.
+
+```{r}
+age_species <- animals |>
+  count(animal_type, age_group, outcome_type) |>
+  group_by(animal_type, age_group) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+ggplot(age_species, aes(x = age_group, y = percent,
+                        fill = animal_type)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Adoption Rates by Age and Animal Type",
+    x = "Age Group",
+    y = "Adoption Rate (%)"
+  )
+```
+
+## 3. Time Spent in the Shelter
+
+Finally, I wanted to explore whether animals of different ages spend different amounts of time in the shelter before being adopted.
+
+```{r}
+stay <- animals |>
+  filter(outcome_type == "adoption",
+         !is.na(outcome_date)) |>
+  mutate(days = as.numeric(outcome_date - intake_date)) |>
+  filter(days >= 0) |>
+  group_by(age_group) |>
+  summarise(median_days = median(days))
+
+stay
+
+ggplot(stay, aes(x = age_group, y = median_days)) +
+  geom_col() +
+  labs(
+    title = "Time in Shelter Before Adoption",
+    x = "Age Group",
+    y = "Median Days"
+  )
+```
+
+## Conclusion
+
+This exploratory data analysis examines the relationship between animal age and adoption outcomes. By comparing adoption rates across age groups, differences between cats and dogs, and the time animals spend in the shelter, I hope to better understand how age is associated with adoption patterns.
+
+This analysis only includes cats and dogs with recorded birth dates and outcomes, so the findings may not represent all animals in the shelter.
