@@ -1,99 +1,85 @@
-
 ---
-title: "Minna - Exploratory Data Analysis"
+title: "Ruige A"
 ---
 
-##question: How does age affect animal adoption at the Long Beach animal shelter?
+## Question
+
+How do adoption rates compare between cats and dogs at the Long Beach animal shelter?
 
 ```{r}
 library(tidyverse)
-
 longbeach <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv")
 
-animals <- longbeach |>
-  filter(animal_type %in% c("cat", "dog"),
-         !is.na(dob),
-         !is.na(intake_date),
-         !is.na(outcome_type)) |>
-  mutate(age = as.numeric(intake_date - dob) / 365) |>
-  filter(age >= 0) |>
-  mutate(age_group = case_when(
-    age < 1 ~ "Under 1",
-    age < 3 ~ "1-2",
-    age < 7 ~ "3-6",
-    TRUE ~ "7+"
-  ))
+cats_dogs <- longbeach |>
+  filter(animal_type %in% c("cat", "dog"))
 ```
-
-## 1. Adoption Rates by Age
-
-First, I wanted to explore whether animals of different ages have different adoption rates.
+## Overall adoption rates
 
 ```{r}
-age_adoption <- animals |>
-  count(age_group, outcome_type) |>
-  group_by(age_group) |>
-  mutate(percent = 100 * n / sum(n)) |>
+adoption_rate <- cats_dogs |>
+  count(animal_type, outcome_type) |>
+  group_by(animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
   filter(outcome_type == "adoption")
 
-age_adoption
+adoption_rate
 
-ggplot(age_adoption, aes(x = age_group, y = percent)) +
+adoption_rate |>
+  ggplot(aes(x = animal_type, y = adoption_percent)) +
   geom_col() +
   labs(
-    title = "Adoption Rates by Age",
-    x = "Age Group",
-    y = "Adoption Rate (%)"
-  )
+    title = "Adoption Rates for Cats and Dogs",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
 ```
+24.4% of cat outcomes and 26.2% of dog outcomes were adoptions. Dogs had a slightly higher adoption rate overall. I wanted to see whether this pattern changed depending on how the animals entered the shelter.
 
-## 2. Does Animal Type Matter?
-
-Next, I wanted to see whether the relationship between age and adoption is different for cats and dogs.
+## Does intake type matter?
 
 ```{r}
-age_species <- animals |>
-  count(animal_type, age_group, outcome_type) |>
-  group_by(animal_type, age_group) |>
-  mutate(percent = 100 * n / sum(n)) |>
+intake_adoption <- cats_dogs |>
+  filter(intake_type %in% c("stray", "owner surrender")) |>
+  count(intake_type, animal_type, outcome_type) |>
+  group_by(intake_type, animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
   filter(outcome_type == "adoption")
 
-ggplot(age_species, aes(x = age_group, y = percent,
-                        fill = animal_type)) +
-  geom_col(position = "dodge") +
+intake_adoption
+
+intake_adoption |>
+  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +
+  geom_col() +
+  facet_wrap(~ intake_type) +
   labs(
-    title = "Adoption Rates by Age and Animal Type",
-    x = "Age Group",
-    y = "Adoption Rate (%)"
-  )
+    title = "The pattern changed by intake type",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
 ```
+Among strays, dogs had a higher adoption rate than cats, at 26.6% compared with 22.8%. Among animals surrendered by their owners, cats had a higher adoption rate, at 39.3% compared with 26.7%. This suggests that the overall comparison does not show the full picture.
 
-## 3. Time Spent in the Shelter
+## What about other outcomes?
 
-Finally, I wanted to explore whether animals of different ages spend different amounts of time in the shelter before being adopted.
+The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.
 
 ```{r}
-stay <- animals |>
-  filter(outcome_type == "adoption",
-         !is.na(outcome_date)) |>
-  mutate(days = as.numeric(outcome_date - intake_date)) |>
-  filter(days >= 0) |>
-  group_by(age_group) |>
-  summarise(median_days = median(days))
-
-stay
-
-ggplot(stay, aes(x = age_group, y = median_days)) +
+cats_dogs |>
+  count(animal_type, outcome_type) |>
+  group_by(animal_type) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  ggplot(aes(x = percent, y = outcome_type, fill = animal_type)) +
   geom_col() +
+  facet_wrap(~ animal_type) +
   labs(
-    title = "Time in Shelter Before Adoption",
-    x = "Age Group",
-    y = "Median Days"
-  )
+    title = "Outcome Distributions for Cats and Dogs",
+    x = "Percentage of records (%)",
+    y = "Outcome"
+  ) +
+  theme_minimal()
 ```
+The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.
 
-## Conclusion
-
-This exploratory data analysis examines the relationship between animal age and adoption outcomes. By comparing adoption rates across age groups, differences between cats and dogs, and the time animals spend in the shelter, I hope to better understand how age is associated with adoption patterns.
-
-This analysis only includes cats and dogs with recorded birth dates and outcomes, so the findings may not represent all animals in the shelter.
+Data source: [Long Beach Animal Shelter data from TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04).
