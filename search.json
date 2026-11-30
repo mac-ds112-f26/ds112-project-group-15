@@ -12,12 +12,45 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
+    "title": "Ruige A",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Question\nHow do adoption rates compare between cats and dogs at the Long Beach animal shelter?\nCodelibrary(tidyverse)\nlongbeach &lt;- read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv\")\n\ncats_dogs &lt;- longbeach |&gt;\n  filter(animal_type %in% c(\"cat\", \"dog\"))",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Ruige A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#overall-adoption-rates",
+    "href": "eda/eda-member1.html#overall-adoption-rates",
+    "title": "Ruige A",
+    "section": "Overall adoption rates",
+    "text": "Overall adoption rates\n\nCodeadoption_rate &lt;- cats_dogs |&gt;\n  count(animal_type, outcome_type) |&gt;\n  group_by(animal_type) |&gt;\n  mutate(adoption_percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\")\n\nadoption_rate\n\n# A tibble: 2 × 4\n# Groups:   animal_type [2]\n  animal_type outcome_type     n adoption_percent\n  &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;            &lt;dbl&gt;\n1 cat         adoption      3448             24.4\n2 dog         adoption      2562             26.2\n\nCodeadoption_rate |&gt;\n  ggplot(aes(x = animal_type, y = adoption_percent)) +\n  geom_col() +\n  labs(\n    title = \"Adoption Rates for Cats and Dogs\",\n    x = \"Animal type\",\n    y = \"Adoption rate (%)\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n24.4% of cat outcomes and 26.2% of dog outcomes were adoptions. Dogs had a slightly higher adoption rate overall. I wanted to see whether this pattern changed depending on how the animals entered the shelter.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Ruige A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#does-intake-type-matter",
+    "href": "eda/eda-member1.html#does-intake-type-matter",
+    "title": "Ruige A",
+    "section": "Does intake type matter?",
+    "text": "Does intake type matter?\n\nCodeintake_adoption &lt;- cats_dogs |&gt;\n  filter(intake_type %in% c(\"stray\", \"owner surrender\")) |&gt;\n  count(intake_type, animal_type, outcome_type) |&gt;\n  group_by(intake_type, animal_type) |&gt;\n  mutate(adoption_percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\")\n\nintake_adoption\n\n# A tibble: 4 × 5\n# Groups:   intake_type, animal_type [4]\n  intake_type     animal_type outcome_type     n adoption_percent\n  &lt;chr&gt;           &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;            &lt;dbl&gt;\n1 owner surrender cat         adoption       373             39.3\n2 owner surrender dog         adoption       359             26.7\n3 stray           cat         adoption      2907             22.8\n4 stray           dog         adoption      1969             26.6\n\nCodeintake_adoption |&gt;\n  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +\n  geom_col() +\n  facet_wrap(~ intake_type) +\n  labs(\n    title = \"The pattern changed by intake type\",\n    x = \"Animal type\",\n    y = \"Adoption rate (%)\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nAmong strays, dogs had a higher adoption rate than cats, at 26.6% compared with 22.8%. Among animals surrendered by their owners, cats had a higher adoption rate, at 39.3% compared with 26.7%. This suggests that the overall comparison does not show the full picture.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Ruige A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#what-about-other-outcomes",
+    "href": "eda/eda-member1.html#what-about-other-outcomes",
+    "title": "Ruige A",
+    "section": "What about other outcomes?",
+    "text": "What about other outcomes?\nThe adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.\n\nCodecats_dogs |&gt;\n  count(animal_type, outcome_type) |&gt;\n  group_by(animal_type) |&gt;\n  mutate(percent = 100 * n / sum(n)) |&gt;\n  ggplot(aes(x = percent, y = outcome_type, fill = animal_type)) +\n  geom_col() +\n  facet_wrap(~ animal_type) +\n  labs(\n    title = \"Outcome Distributions for Cats and Dogs\",\n    x = \"Percentage of records (%)\",\n    y = \"Outcome\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nThe most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.\nData source: Long Beach Animal Shelter data from TidyTuesday.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Ruige A</span>"
     ]
   },
   {
