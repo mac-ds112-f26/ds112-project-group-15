@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Minna - Exploratory Data Analysis – How do adoption rates compare between cats and dogs at the Long Beach animal shelter? </title>
+<title>Ruige A – How do adoption rates compare between cats and dogs at the Long Beach animal shelter? </title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -296,7 +296,7 @@ cookieconsent.run({
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Minna - Exploratory Data Analysis</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Ruige A</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -343,12 +343,12 @@ cookieconsent.run({
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Minna - Exploratory Data Analysis</span></a>
+  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ruige A</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Daniel D</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -402,15 +402,15 @@ cookieconsent.run({
         <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#adoption-rates-by-age" id="toc-adoption-rates-by-age" class="nav-link active" data-scroll-target="#adoption-rates-by-age">1. Adoption Rates by Age</a></li>
-  <li><a href="#does-animal-type-matter" id="toc-does-animal-type-matter" class="nav-link" data-scroll-target="#does-animal-type-matter">2. Does Animal Type Matter?</a></li>
-  <li><a href="#time-spent-in-the-shelter" id="toc-time-spent-in-the-shelter" class="nav-link" data-scroll-target="#time-spent-in-the-shelter">3. Time Spent in the Shelter</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+<li><a href="#question" id="toc-question" class="nav-link active" data-scroll-target="#question">Question</a></li>
+  <li><a href="#overall-adoption-rates" id="toc-overall-adoption-rates" class="nav-link" data-scroll-target="#overall-adoption-rates">Overall adoption rates</a></li>
+  <li><a href="#does-intake-type-matter" id="toc-does-intake-type-matter" class="nav-link" data-scroll-target="#does-intake-type-matter">Does intake type matter?</a></li>
+  <li><a href="#what-about-other-outcomes" id="toc-what-about-other-outcomes" class="nav-link" data-scroll-target="#what-about-other-outcomes">What about other outcomes?</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Minna - Exploratory Data Analysis</span></a></li></ol></nav><div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Minna - Exploratory Data Analysis</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member1.html"><span class="chapter-title">Ruige A</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Ruige A</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -424,54 +424,42 @@ cookieconsent.run({
   
 
 
-</header><p>##question: How does age affect animal adoption at the Long Beach animal shelter?</p>
+</header><section id="question" class="level2"><h2 class="anchored" data-anchor-id="question">Question</h2>
+<p>How do adoption rates compare between cats and dogs at the Long Beach animal shelter?</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>animals <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>         <span class="sc">!</span><span class="fu">is.na</span>(dob),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>         <span class="sc">!</span><span class="fu">is.na</span>(intake_date),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>         <span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">age =</span> <span class="fu">as.numeric</span>(intake_date <span class="sc">-</span> dob) <span class="sc">/</span> <span class="dv">365</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>    age <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"Under 1"</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>    age <span class="sc">&lt;</span> <span class="dv">3</span> <span class="sc">~</span> <span class="st">"1-2"</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>    age <span class="sc">&lt;</span> <span class="dv">7</span> <span class="sc">~</span> <span class="st">"3-6"</span>,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"7+"</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="adoption-rates-by-age" class="level2"><h2 class="anchored" data-anchor-id="adoption-rates-by-age">1. Adoption Rates by Age</h2>
-<p>First, I wanted to explore whether animals of different ages have different adoption rates.</p>
+</section><section id="overall-adoption-rates" class="level2"><h2 class="anchored" data-anchor-id="overall-adoption-rates">Overall adoption rates</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>age_adoption <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">count</span>(age_group, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>adoption_rate <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-label="6"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>age_adoption</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>adoption_rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
-# Groups:   age_group [4]
-  age_group outcome_type     n percent
-  &lt;chr&gt;     &lt;chr&gt;        &lt;int&gt;   &lt;dbl&gt;
-1 1-2       adoption      1334    28.4
-2 3-6       adoption      1048    22.9
-3 7+        adoption       460    17.6
-4 Under 1   adoption      3083    28.0</code></pre>
+<pre><code># A tibble: 2 × 4
+# Groups:   animal_type [2]
+  animal_type outcome_type     n adoption_percent
+  &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;            &lt;dbl&gt;
+1 cat         adoption      3448             24.4
+2 dog         adoption      2562             26.2</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">ggplot</span>(age_adoption, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> percent)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates by Age"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>    <span class="at">y =</span> <span class="st">"Adoption Rate (%)"</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>adoption_rate <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> animal_type, <span class="at">y =</span> adoption_percent)) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates for Cats and Dogs"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>    <span class="at">x =</span> <span class="st">"Animal type"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
@@ -479,23 +467,37 @@ cookieconsent.run({
 </div>
 </div>
 </div>
-</section><section id="does-animal-type-matter" class="level2"><h2 class="anchored" data-anchor-id="does-animal-type-matter">2. Does Animal Type Matter?</h2>
-<p>Next, I wanted to see whether the relationship between age and adoption is different for cats and dogs.</p>
+<p>24.4% of cat outcomes and 26.2% of dog outcomes were adoptions. Dogs had a slightly higher adoption rate overall. I wanted to see whether this pattern changed depending on how the animals entered the shelter.</p>
+</section><section id="does-intake-type-matter" class="level2"><h2 class="anchored" data-anchor-id="does-intake-type-matter">Does intake type matter?</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>age_species <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">count</span>(animal_type, age_group, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">group_by</span>(animal_type, age_group) <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a><span class="fu">ggplot</span>(age_species, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> percent,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>                        <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates by Age and Animal Type"</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a>    <span class="at">y =</span> <span class="st">"Adoption Rate (%)"</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>intake_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">filter</span>(intake_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"stray"</span>, <span class="st">"owner surrender"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">count</span>(intake_type, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="fu">group_by</span>(intake_type, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>intake_adoption</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+# Groups:   intake_type, animal_type [4]
+  intake_type     animal_type outcome_type     n adoption_percent
+  &lt;chr&gt;           &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;            &lt;dbl&gt;
+1 owner surrender cat         adoption       373             39.3
+2 owner surrender dog         adoption       359             26.7
+3 stray           cat         adoption      2907             22.8
+4 stray           dog         adoption      1969             26.6</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>intake_adoption <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> animal_type, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> intake_type) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>    <span class="at">title =</span> <span class="st">"The pattern changed by intake type"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>    <span class="at">x =</span> <span class="st">"Animal type"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
@@ -503,34 +505,23 @@ cookieconsent.run({
 </div>
 </div>
 </div>
-</section><section id="time-spent-in-the-shelter" class="level2"><h2 class="anchored" data-anchor-id="time-spent-in-the-shelter">3. Time Spent in the Shelter</h2>
-<p>Finally, I wanted to explore whether animals of different ages spend different amounts of time in the shelter before being adopted.</p>
+<p>Among strays, dogs had a higher adoption rate than cats, at 26.6% compared with 22.8%. Among animals surrendered by their owners, cats had a higher adoption rate, at 39.3% compared with 26.7%. This suggests that the overall comparison does not show the full picture.</p>
+</section><section id="what-about-other-outcomes" class="level2"><h2 class="anchored" data-anchor-id="what-about-other-outcomes">What about other outcomes?</h2>
+<p>The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>stay <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>         <span class="sc">!</span><span class="fu">is.na</span>(outcome_date)) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">days =</span> <span class="fu">as.numeric</span>(outcome_date <span class="sc">-</span> intake_date)) <span class="sc">|&gt;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  <span class="fu">filter</span>(days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">median_days =</span> <span class="fu">median</span>(days))</span>
-<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>stay</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 2
-  age_group median_days
-  &lt;chr&gt;           &lt;dbl&gt;
-1 1-2                19
-2 3-6                27
-3 7+                 27
-4 Under 1            31</code></pre>
-</div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">ggplot</span>(stay, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> median_days)) <span class="sc">+</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>    <span class="at">title =</span> <span class="st">"Time in Shelter Before Adoption"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>    <span class="at">y =</span> <span class="st">"Median Days"</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> percent, <span class="at">y =</span> outcome_type, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> animal_type) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>    <span class="at">title =</span> <span class="st">"Outcome Distributions for Cats and Dogs"</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Percentage of records (%)"</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Outcome"</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -538,9 +529,8 @@ cookieconsent.run({
 </div>
 </div>
 </div>
-</section><section id="conclusion" class="level2"><h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>This exploratory data analysis examines the relationship between animal age and adoption outcomes. By comparing adoption rates across age groups, differences between cats and dogs, and the time animals spend in the shelter, I hope to better understand how age is associated with adoption patterns.</p>
-<p>This analysis only includes cats and dogs with recorded birth dates and outcomes, so the findings may not represent all animals in the shelter.</p>
+<p>The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.</p>
+<p>Data source: <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04">Long Beach Animal Shelter data from TidyTuesday</a>.</p>
 
 
 <!-- -->
@@ -1019,109 +1009,96 @@ cookieconsent.run({
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Member 2 First Name &amp; Last Name Initial">
-        <span class="nav-page-text"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Daniel D">
+        <span class="nav-page-text"><span class="chapter-title">Daniel D</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Minna - Exploratory Data Analysis"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Ruige A"</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="co">---</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-label="4"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>##question: How does age affect animal adoption at the Long Beach animal shelter?</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="fu">## Question</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-label="6"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-label="7"></a><span class="in">```{r}</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-label="8"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-label="9"></a></span>
-<span id="cb9-12"><a href="#cb9-12" aria-label="10"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
-<span id="cb9-13"><a href="#cb9-13" aria-label="11"></a></span>
-<span id="cb9-14"><a href="#cb9-14" aria-label="12"></a>animals <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-label="13"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>),</span>
-<span id="cb9-16"><a href="#cb9-16" aria-label="14"></a>         <span class="sc">!</span><span class="fu">is.na</span>(dob),</span>
-<span id="cb9-17"><a href="#cb9-17" aria-label="15"></a>         <span class="sc">!</span><span class="fu">is.na</span>(intake_date),</span>
-<span id="cb9-18"><a href="#cb9-18" aria-label="16"></a>         <span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-label="17"></a>  <span class="fu">mutate</span>(<span class="at">age =</span> <span class="fu">as.numeric</span>(intake_date <span class="sc">-</span> dob) <span class="sc">/</span> <span class="dv">365</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-label="18"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-label="19"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb9-22"><a href="#cb9-22" aria-label="20"></a>    age <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"Under 1"</span>,</span>
-<span id="cb9-23"><a href="#cb9-23" aria-label="21"></a>    age <span class="sc">&lt;</span> <span class="dv">3</span> <span class="sc">~</span> <span class="st">"1-2"</span>,</span>
-<span id="cb9-24"><a href="#cb9-24" aria-label="22"></a>    age <span class="sc">&lt;</span> <span class="dv">7</span> <span class="sc">~</span> <span class="st">"3-6"</span>,</span>
-<span id="cb9-25"><a href="#cb9-25" aria-label="23"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"7+"</span></span>
-<span id="cb9-26"><a href="#cb9-26" aria-label="24"></a>  ))</span>
-<span id="cb9-27"><a href="#cb9-27" aria-label="25"></a><span class="in">```</span></span>
-<span id="cb9-28"><a href="#cb9-28" aria-label="26"></a></span>
-<span id="cb9-29"><a href="#cb9-29" aria-label="27"></a><span class="fu">## 1. Adoption Rates by Age</span></span>
-<span id="cb9-30"><a href="#cb9-30" aria-label="28"></a></span>
-<span id="cb9-31"><a href="#cb9-31" aria-label="29"></a>First, I wanted to explore whether animals of different ages have different adoption rates.</span>
-<span id="cb9-32"><a href="#cb9-32" aria-label="30"></a></span>
-<span id="cb9-35"><a href="#cb9-35" aria-label="31"></a><span class="in">```{r}</span></span>
-<span id="cb9-36"><a href="#cb9-36" aria-label="32"></a>age_adoption <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb9-37"><a href="#cb9-37" aria-label="33"></a>  <span class="fu">count</span>(age_group, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb9-38"><a href="#cb9-38" aria-label="34"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
-<span id="cb9-39"><a href="#cb9-39" aria-label="35"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb9-40"><a href="#cb9-40" aria-label="36"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
-<span id="cb9-41"><a href="#cb9-41" aria-label="37"></a></span>
-<span id="cb9-42"><a href="#cb9-42" aria-label="38"></a>age_adoption</span>
-<span id="cb9-43"><a href="#cb9-43" aria-label="39"></a></span>
-<span id="cb9-44"><a href="#cb9-44" aria-label="40"></a><span class="fu">ggplot</span>(age_adoption, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> percent)) <span class="sc">+</span></span>
-<span id="cb9-45"><a href="#cb9-45" aria-label="41"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb9-46"><a href="#cb9-46" aria-label="42"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-47"><a href="#cb9-47" aria-label="43"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates by Age"</span>,</span>
-<span id="cb9-48"><a href="#cb9-48" aria-label="44"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb9-49"><a href="#cb9-49" aria-label="45"></a>    <span class="at">y =</span> <span class="st">"Adoption Rate (%)"</span></span>
-<span id="cb9-50"><a href="#cb9-50" aria-label="46"></a>  )</span>
-<span id="cb9-51"><a href="#cb9-51" aria-label="47"></a><span class="in">```</span></span>
-<span id="cb9-52"><a href="#cb9-52" aria-label="48"></a></span>
-<span id="cb9-53"><a href="#cb9-53" aria-label="49"></a><span class="fu">## 2. Does Animal Type Matter?</span></span>
-<span id="cb9-54"><a href="#cb9-54" aria-label="50"></a></span>
-<span id="cb9-55"><a href="#cb9-55" aria-label="51"></a>Next, I wanted to see whether the relationship between age and adoption is different for cats and dogs.</span>
-<span id="cb9-56"><a href="#cb9-56" aria-label="52"></a></span>
-<span id="cb9-59"><a href="#cb9-59" aria-label="53"></a><span class="in">```{r}</span></span>
-<span id="cb9-60"><a href="#cb9-60" aria-label="54"></a>age_species <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb9-61"><a href="#cb9-61" aria-label="55"></a>  <span class="fu">count</span>(animal_type, age_group, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb9-62"><a href="#cb9-62" aria-label="56"></a>  <span class="fu">group_by</span>(animal_type, age_group) <span class="sc">|&gt;</span></span>
-<span id="cb9-63"><a href="#cb9-63" aria-label="57"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb9-64"><a href="#cb9-64" aria-label="58"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
-<span id="cb9-65"><a href="#cb9-65" aria-label="59"></a></span>
-<span id="cb9-66"><a href="#cb9-66" aria-label="60"></a><span class="fu">ggplot</span>(age_species, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> percent,</span>
-<span id="cb9-67"><a href="#cb9-67" aria-label="61"></a>                        <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb9-68"><a href="#cb9-68" aria-label="62"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb9-69"><a href="#cb9-69" aria-label="63"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-70"><a href="#cb9-70" aria-label="64"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates by Age and Animal Type"</span>,</span>
-<span id="cb9-71"><a href="#cb9-71" aria-label="65"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb9-72"><a href="#cb9-72" aria-label="66"></a>    <span class="at">y =</span> <span class="st">"Adoption Rate (%)"</span></span>
-<span id="cb9-73"><a href="#cb9-73" aria-label="67"></a>  )</span>
-<span id="cb9-74"><a href="#cb9-74" aria-label="68"></a><span class="in">```</span></span>
-<span id="cb9-75"><a href="#cb9-75" aria-label="69"></a></span>
-<span id="cb9-76"><a href="#cb9-76" aria-label="70"></a><span class="fu">## 3. Time Spent in the Shelter</span></span>
-<span id="cb9-77"><a href="#cb9-77" aria-label="71"></a></span>
-<span id="cb9-78"><a href="#cb9-78" aria-label="72"></a>Finally, I wanted to explore whether animals of different ages spend different amounts of time in the shelter before being adopted.</span>
-<span id="cb9-79"><a href="#cb9-79" aria-label="73"></a></span>
-<span id="cb9-82"><a href="#cb9-82" aria-label="74"></a><span class="in">```{r}</span></span>
-<span id="cb9-83"><a href="#cb9-83" aria-label="75"></a>stay <span class="ot">&lt;-</span> animals <span class="sc">|&gt;</span></span>
-<span id="cb9-84"><a href="#cb9-84" aria-label="76"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>,</span>
-<span id="cb9-85"><a href="#cb9-85" aria-label="77"></a>         <span class="sc">!</span><span class="fu">is.na</span>(outcome_date)) <span class="sc">|&gt;</span></span>
-<span id="cb9-86"><a href="#cb9-86" aria-label="78"></a>  <span class="fu">mutate</span>(<span class="at">days =</span> <span class="fu">as.numeric</span>(outcome_date <span class="sc">-</span> intake_date)) <span class="sc">|&gt;</span></span>
-<span id="cb9-87"><a href="#cb9-87" aria-label="79"></a>  <span class="fu">filter</span>(days <span class="sc">&gt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-88"><a href="#cb9-88" aria-label="80"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
-<span id="cb9-89"><a href="#cb9-89" aria-label="81"></a>  <span class="fu">summarise</span>(<span class="at">median_days =</span> <span class="fu">median</span>(days))</span>
-<span id="cb9-90"><a href="#cb9-90" aria-label="82"></a></span>
-<span id="cb9-91"><a href="#cb9-91" aria-label="83"></a>stay</span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>How do adoption rates compare between cats and dogs at the Long Beach animal shelter?</span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="9"></a><span class="in">```{r}</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="10"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="11"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="12"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="13"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="14"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>))</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="15"></a><span class="in">```</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="16"></a><span class="fu">## Overall adoption rates</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="17"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-label="18"></a><span class="in">```{r}</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-label="19"></a>adoption_rate <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-label="20"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-label="21"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-label="22"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-label="23"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-label="24"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-label="25"></a>adoption_rate</span>
+<span id="cb9-30"><a href="#cb9-30" aria-label="26"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-label="27"></a>adoption_rate <span class="sc">|&gt;</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-label="28"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> animal_type, <span class="at">y =</span> adoption_percent)) <span class="sc">+</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-label="29"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-label="30"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-35"><a href="#cb9-35" aria-label="31"></a>    <span class="at">title =</span> <span class="st">"Adoption Rates for Cats and Dogs"</span>,</span>
+<span id="cb9-36"><a href="#cb9-36" aria-label="32"></a>    <span class="at">x =</span> <span class="st">"Animal type"</span>,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-label="33"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-label="35"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-40"><a href="#cb9-40" aria-label="36"></a><span class="in">```</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-label="37"></a>24.4% of cat outcomes and 26.2% of dog outcomes were adoptions. Dogs had a slightly higher adoption rate overall. I wanted to see whether this pattern changed depending on how the animals entered the shelter.</span>
+<span id="cb9-42"><a href="#cb9-42" aria-label="38"></a></span>
+<span id="cb9-43"><a href="#cb9-43" aria-label="39"></a><span class="fu">## Does intake type matter?</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-label="40"></a></span>
+<span id="cb9-47"><a href="#cb9-47" aria-label="41"></a><span class="in">```{r}</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-label="42"></a>intake_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-label="43"></a>  <span class="fu">filter</span>(intake_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"stray"</span>, <span class="st">"owner surrender"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-label="44"></a>  <span class="fu">count</span>(intake_type, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-label="45"></a>  <span class="fu">group_by</span>(intake_type, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-label="46"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-label="47"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
+<span id="cb9-54"><a href="#cb9-54" aria-label="48"></a></span>
+<span id="cb9-55"><a href="#cb9-55" aria-label="49"></a>intake_adoption</span>
+<span id="cb9-56"><a href="#cb9-56" aria-label="50"></a></span>
+<span id="cb9-57"><a href="#cb9-57" aria-label="51"></a>intake_adoption <span class="sc">|&gt;</span></span>
+<span id="cb9-58"><a href="#cb9-58" aria-label="52"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> animal_type, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-label="53"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-label="54"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> intake_type) <span class="sc">+</span></span>
+<span id="cb9-61"><a href="#cb9-61" aria-label="55"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-62"><a href="#cb9-62" aria-label="56"></a>    <span class="at">title =</span> <span class="st">"The pattern changed by intake type"</span>,</span>
+<span id="cb9-63"><a href="#cb9-63" aria-label="57"></a>    <span class="at">x =</span> <span class="st">"Animal type"</span>,</span>
+<span id="cb9-64"><a href="#cb9-64" aria-label="58"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span></span>
+<span id="cb9-65"><a href="#cb9-65" aria-label="59"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-66"><a href="#cb9-66" aria-label="60"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-67"><a href="#cb9-67" aria-label="61"></a><span class="in">```</span></span>
+<span id="cb9-68"><a href="#cb9-68" aria-label="62"></a>Among strays, dogs had a higher adoption rate than cats, at 26.6% compared with 22.8%. Among animals surrendered by their owners, cats had a higher adoption rate, at 39.3% compared with 26.7%. This suggests that the overall comparison does not show the full picture.</span>
+<span id="cb9-69"><a href="#cb9-69" aria-label="63"></a></span>
+<span id="cb9-70"><a href="#cb9-70" aria-label="64"></a><span class="fu">## What about other outcomes?</span></span>
+<span id="cb9-71"><a href="#cb9-71" aria-label="65"></a></span>
+<span id="cb9-72"><a href="#cb9-72" aria-label="66"></a>The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.</span>
+<span id="cb9-73"><a href="#cb9-73" aria-label="67"></a></span>
+<span id="cb9-76"><a href="#cb9-76" aria-label="68"></a><span class="in">```{r}</span></span>
+<span id="cb9-77"><a href="#cb9-77" aria-label="69"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb9-78"><a href="#cb9-78" aria-label="70"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-79"><a href="#cb9-79" aria-label="71"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-80"><a href="#cb9-80" aria-label="72"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb9-81"><a href="#cb9-81" aria-label="73"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> percent, <span class="at">y =</span> outcome_type, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb9-82"><a href="#cb9-82" aria-label="74"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb9-83"><a href="#cb9-83" aria-label="75"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> animal_type) <span class="sc">+</span></span>
+<span id="cb9-84"><a href="#cb9-84" aria-label="76"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-85"><a href="#cb9-85" aria-label="77"></a>    <span class="at">title =</span> <span class="st">"Outcome Distributions for Cats and Dogs"</span>,</span>
+<span id="cb9-86"><a href="#cb9-86" aria-label="78"></a>    <span class="at">x =</span> <span class="st">"Percentage of records (%)"</span>,</span>
+<span id="cb9-87"><a href="#cb9-87" aria-label="79"></a>    <span class="at">y =</span> <span class="st">"Outcome"</span></span>
+<span id="cb9-88"><a href="#cb9-88" aria-label="80"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-89"><a href="#cb9-89" aria-label="81"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-90"><a href="#cb9-90" aria-label="82"></a><span class="in">```</span></span>
+<span id="cb9-91"><a href="#cb9-91" aria-label="83"></a>The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.</span>
 <span id="cb9-92"><a href="#cb9-92" aria-label="84"></a></span>
-<span id="cb9-93"><a href="#cb9-93" aria-label="85"></a><span class="fu">ggplot</span>(stay, <span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> median_days)) <span class="sc">+</span></span>
-<span id="cb9-94"><a href="#cb9-94" aria-label="86"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb9-95"><a href="#cb9-95" aria-label="87"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-96"><a href="#cb9-96" aria-label="88"></a>    <span class="at">title =</span> <span class="st">"Time in Shelter Before Adoption"</span>,</span>
-<span id="cb9-97"><a href="#cb9-97" aria-label="89"></a>    <span class="at">x =</span> <span class="st">"Age Group"</span>,</span>
-<span id="cb9-98"><a href="#cb9-98" aria-label="90"></a>    <span class="at">y =</span> <span class="st">"Median Days"</span></span>
-<span id="cb9-99"><a href="#cb9-99" aria-label="91"></a>  )</span>
-<span id="cb9-100"><a href="#cb9-100" aria-label="92"></a><span class="in">```</span></span>
-<span id="cb9-101"><a href="#cb9-101" aria-label="93"></a></span>
-<span id="cb9-102"><a href="#cb9-102" aria-label="94"></a><span class="fu">## Conclusion</span></span>
-<span id="cb9-103"><a href="#cb9-103" aria-label="95"></a></span>
-<span id="cb9-104"><a href="#cb9-104" aria-label="96"></a>This exploratory data analysis examines the relationship between animal age and adoption outcomes. By comparing adoption rates across age groups, differences between cats and dogs, and the time animals spend in the shelter, I hope to better understand how age is associated with adoption patterns.</span>
-<span id="cb9-105"><a href="#cb9-105" aria-label="97"></a></span>
-<span id="cb9-106"><a href="#cb9-106" aria-label="98"></a>This analysis only includes cats and dogs with recorded birth dates and outcomes, so the findings may not represent all animals in the shelter.</span>
+<span id="cb9-93"><a href="#cb9-93" aria-label="85"></a>Data source: <span class="co">[</span><span class="ot">Long Beach Animal Shelter data from TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04)</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
