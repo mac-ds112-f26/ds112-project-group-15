@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Project Title",
+    "title": "How do adoption rates compare between cats and dogs at the Long Beach animal shelter?",
     "section": "",
     "text": "Your report goes here.\n\nCode# a test code chunk",
     "crumbs": [
@@ -56,12 +56,45 @@
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
+    "title": "Daniel D",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Question\nHow do adoption rates for cats and dogs change by season at the Long Beach animal shelter?\nCodelibrary(tidyverse)\nlongbeach &lt;- read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv\")\n\ncats_dogs &lt;- longbeach |&gt;\n  filter(animal_type %in% c(\"cat\", \"dog\")) |&gt;\n  mutate(\n    intake_month = month(intake_date, label = TRUE),\n    intake_year = year(intake_date),\n    season = case_when(\n      intake_month %in% c(\"Dec\", \"Jan\", \"Feb\") ~ \"Winter\",\n      intake_month %in% c(\"Mar\", \"Apr\", \"May\") ~ \"Spring\",\n      intake_month %in% c(\"Jun\", \"Jul\", \"Aug\") ~ \"Summer\",\n      intake_month %in% c(\"Sep\", \"Oct\", \"Nov\") ~ \"Fall\"\n    ),\n    season = factor(season, levels = c(\"Winter\", \"Spring\", \"Summer\", \"Fall\"))\n  )\nI grouped animals by the month they arrived at the shelter (intake_date) and used that to create a season variable.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Daniel D</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#when-do-animals-arrive",
+    "href": "eda/eda-member2.html#when-do-animals-arrive",
+    "title": "Daniel D",
+    "section": "When do animals arrive?",
+    "text": "When do animals arrive?\n\nCodecats_dogs |&gt;\n  count(animal_type, intake_month) |&gt;\n  ggplot(aes(x = intake_month, y = n, color = animal_type, group = animal_type)) +\n  geom_line() +\n  geom_point() +\n  labs(\n    title = \"Cat intakes spike in late spring\",\n    x = \"Month of intake\",\n    y = \"Number of animals\",\n    color = \"Animal type\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nDog intakes stay fairly steady all year, at about 700 to 900 per month. Cat intakes jump from about 600 in winter to about 1,800 in May and June, probably because of kitten season. This means the shelter has many more cats to place in late spring and summer.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Daniel D</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#adoption-rates-by-season",
+    "href": "eda/eda-member2.html#adoption-rates-by-season",
+    "title": "Daniel D",
+    "section": "Adoption rates by season",
+    "text": "Adoption rates by season\n\nCodeseason_adoption &lt;- cats_dogs |&gt;\n  count(season, animal_type, outcome_type) |&gt;\n  group_by(season, animal_type) |&gt;\n  mutate(adoption_percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\")\n\nseason_adoption\n\n# A tibble: 8 × 5\n# Groups:   season, animal_type [8]\n  season animal_type outcome_type     n adoption_percent\n  &lt;fct&gt;  &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;            &lt;dbl&gt;\n1 Winter cat         adoption       392             22.1\n2 Winter dog         adoption       560             22.7\n3 Spring cat         adoption       930             23.3\n4 Spring dog         adoption       595             25.9\n5 Summer cat         adoption      1165             24.8\n6 Summer dog         adoption       751             29.3\n7 Fall   cat         adoption       961             26.1\n8 Fall   dog         adoption       656             26.8\n\nCodeseason_adoption |&gt;\n  ggplot(aes(x = season, y = adoption_percent, fill = animal_type)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Animals arriving in winter were adopted the least\",\n    x = \"Season of intake\",\n    y = \"Adoption rate (%)\",\n    fill = \"Animal type\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nFor both cats and dogs, animals that arrived in winter had the lowest adoption rate (22.1% for cats and 22.7% for dogs). Dogs did best in summer (29.3%) and cats did best in fall (26.1%). Dogs had a higher adoption rate than cats in every season, but the gap was largest in summer.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Daniel D</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#does-the-pattern-hold-over-the-years",
+    "href": "eda/eda-member2.html#does-the-pattern-hold-over-the-years",
+    "title": "Daniel D",
+    "section": "Does the pattern hold over the years?",
+    "text": "Does the pattern hold over the years?\n\nCodecats_dogs |&gt;\n  count(intake_year, animal_type, outcome_type) |&gt;\n  group_by(intake_year, animal_type) |&gt;\n  mutate(adoption_percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\") |&gt;\n  ggplot(aes(x = intake_year, y = adoption_percent, color = animal_type)) +\n  geom_line() +\n  geom_point() +\n  labs(\n    title = \"Adoption rates rose a lot after 2018\",\n    x = \"Year of intake\",\n    y = \"Adoption rate (%)\",\n    color = \"Animal type\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nAdoption rates were only about 12% for both animals in 2017 and 2018, then rose to about 39% for cats and 42% for dogs in 2022. This change over the years is much bigger than the differences between seasons, so I checked whether the winter pattern still shows up in recent years.\n\nCodecats_dogs |&gt;\n  filter(intake_year &gt;= 2022) |&gt;\n  count(season, animal_type, outcome_type) |&gt;\n  group_by(season, animal_type) |&gt;\n  mutate(adoption_percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\") |&gt;\n  ggplot(aes(x = season, y = adoption_percent, fill = animal_type)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Winter is still the lowest season in 2022-2024\",\n    x = \"Season of intake\",\n    y = \"Adoption rate (%)\",\n    fill = \"Animal type\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nFrom 2022 to 2024, winter was still clearly the lowest season (26.9% for cats and 32.1% for dogs), while the other seasons were all around 35% to 46%. So the seasonal pattern is not just caused by the change over the years. In our final report, we should mention the yearly trend when we talk about seasons.\nData source: Long Beach Animal Shelter data from TidyTuesday.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Daniel D</span>"
     ]
   },
   {
