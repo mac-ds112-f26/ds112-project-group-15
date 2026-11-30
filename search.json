@@ -102,7 +102,18 @@
     "href": "eda/eda-member3.html",
     "title": "Minna - Exploratory Data Analysis",
     "section": "",
-    "text": "1. Adoption Rates by Age\n##question: How does age affect animal adoption at the Long Beach animal shelter?\nFirst, I wanted to explore whether animals of different ages have different adoption rates.\nCodeage_adoption &lt;- animals |&gt;\n  count(age_group, outcome_type) |&gt;\n  group_by(age_group) |&gt;\n  mutate(percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\")\n\nage_adoption\n\n# A tibble: 4 × 4\n# Groups:   age_group [4]\n  age_group outcome_type     n percent\n  &lt;chr&gt;     &lt;chr&gt;        &lt;int&gt;   &lt;dbl&gt;\n1 1-2       adoption      1334    28.4\n2 3-6       adoption      1048    22.9\n3 7+        adoption       460    17.6\n4 Under 1   adoption      3083    28.0\n\nCodeggplot(age_adoption, aes(x = age_group, y = percent)) +\n  geom_col() +\n  labs(\n    title = \"Adoption Rates by Age\",\n    x = \"Age Group\",\n    y = \"Adoption Rate (%)\"\n  )",
+    "text": "Question: How does age affect animal adoption at the Long Beach animal shelter?\nCodelibrary(tidyverse)\n\nlongbeach &lt;- read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv\")\n\nanimals &lt;- longbeach |&gt;\n  filter(animal_type %in% c(\"cat\", \"dog\"),\n         !is.na(dob),\n         !is.na(intake_date),\n         !is.na(outcome_type)) |&gt;\n  mutate(age = as.numeric(intake_date - dob) / 365) |&gt;\n  filter(age &gt;= 0) |&gt;\n  mutate(age_group = case_when(\n    age &lt; 1 ~ \"Under 1\",\n    age &lt; 3 ~ \"1-2\",\n    age &lt; 7 ~ \"3-6\",\n    TRUE ~ \"7+\"\n  ))",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Minna - Exploratory Data Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#adoption-rates-by-age",
+    "href": "eda/eda-member3.html#adoption-rates-by-age",
+    "title": "Minna - Exploratory Data Analysis",
+    "section": "1. Adoption Rates by Age",
+    "text": "1. Adoption Rates by Age\nFirst, I wanted to explore whether animals of different ages have different adoption rates.\n\nCodeage_adoption &lt;- animals |&gt;\n  count(age_group, outcome_type) |&gt;\n  group_by(age_group) |&gt;\n  mutate(percent = 100 * n / sum(n)) |&gt;\n  filter(outcome_type == \"adoption\")\n\nage_adoption\n\n# A tibble: 4 × 4\n# Groups:   age_group [4]\n  age_group outcome_type     n percent\n  &lt;chr&gt;     &lt;chr&gt;        &lt;int&gt;   &lt;dbl&gt;\n1 1-2       adoption      1334    28.4\n2 3-6       adoption      1048    22.9\n3 7+        adoption       460    17.6\n4 Under 1   adoption      3083    28.0\n\nCodeggplot(age_adoption, aes(x = age_group, y = percent)) +\n  geom_col() +\n  labs(\n    title = \"Adoption Rates by Age\",\n    x = \"Age Group\",\n    y = \"Adoption Rate (%)\"\n  )",
     "crumbs": [
       "EDA",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Minna - Exploratory Data Analysis</span>"
@@ -144,89 +155,89 @@
   {
     "objectID": "appx/proposal.html",
     "href": "appx/proposal.html",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "",
     "text": "Reasons and Inspiration\nChoosing between a cat and a dog is a common question for people who want a pet, and shelters with limited space and resources face it from the other side. We want to know whether one species is more likely to be adopted, and whether adoptions change with the seasons or from place to place. Answering these questions could help shelters decide where to focus adoption efforts.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#project-description",
     "href": "appx/proposal.html#project-description",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Project Description",
     "text": "Project Description\nThis project uses public animal shelter records to compare adoption outcomes for cats and dogs. We will look at how adoption rates differ by species and how they change across seasons and locations, using data wrangling and visualizations in R.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#research-questions",
     "href": "appx/proposal.html#research-questions",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Research Questions",
     "text": "Research Questions\n\nAre cats or dogs more likely to be adopted?\nHow do adoption rates change across months and seasons?\nHow do adoption rates vary by location (jurisdiction)?",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#data-set",
     "href": "appx/proposal.html#data-set",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Data Set",
     "text": "Data Set\nWe will use the Long Beach Animal Shelter dataset from TidyTuesday (2025-03-04), originally from the City of Long Beach Animal Care Services. It has about 30,000 rows and 22 columns, and each row is one animal’s intake and outcome record. Useful variables include animal_type, outcome_type, intake_date, outcome_date, jurisdiction, latitude, and longitude. We will define the adoption rate as the share of a group’s outcomes that are adoptions.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#communication-plan",
     "href": "appx/proposal.html#communication-plan",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Communication Plan",
     "text": "Communication Plan\n\n\nPrimary channel: group chat (texting)\n\nExpected response time: within 12 hours on weekdays\n\nMeeting time: once a week, plus extra meetings before deadlines",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#roles",
     "href": "appx/proposal.html#roles",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Roles",
     "text": "Roles\n\n\nPoint of contact: Daniel\n\nTechnical lead: Minna\n\nStyle lead: Reg\n\nEveryone will contribute to the code, visualizations, and writing.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#conflict-resolution",
     "href": "appx/proposal.html#conflict-resolution",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Conflict Resolution",
     "text": "Conflict Resolution\nIf a team member is going to miss a deadline, they should tell the group as early as possible, and the others will help or reassign the task. If someone repeatedly misses deadlines, we will talk about it as a group first and contact the instructor if it is still not resolved. If the team is split on a decision, we will talk through the pros and cons. If we still cannot agree, we will go with the option that is simpler to finish on time or ask the instructor or preceptors for advice.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#implementation-plan",
     "href": "appx/proposal.html#implementation-plan",
-    "title": "Appendix A — proposal",
+    "title": "Appendix A — Proposal",
     "section": "Implementation Plan",
     "text": "Implementation Plan\n\n\nTask\nDue date\nLead\n\n\n\nFinish proposal and choose dataset\nMilestone 1 due date\nAll\n\n\nLoad and clean data (dates, species, outcome types)\nAll\n\n\n\nQ1: compare cat vs. dog adoption rates\nAll\n\n\n\nQ2: seasonal and monthly adoption trends\nAll\n\n\n\nQ3: adoption rates by jurisdiction / map\nAll\n\n\n\nCheck code style and visualization quality\nAll\n\n\n\nWrite up results and build the website\nAll\n\n\n\nFinal presentation\nAll",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>proposal</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
@@ -234,7 +245,40 @@
     "href": "appx/case-study.html",
     "title": "Appendix B — Case Study",
     "section": "",
-    "text": "Your case study go here.",
+    "text": "How the story starts\nJan Diehm and Amber Thomas start with a problem that some jeans pockets are too small to hold everyday things. This gives readers a reason to care about the question the authors ask next: how much smaller are the pockets in women’s jeans? To find out, the authors measure pockets on 80 pairs of jeans from 20 brands.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "appx/case-study.html#how-the-graphs-tell-the-story",
+    "href": "appx/case-study.html#how-the-graphs-tell-the-story",
+    "title": "Appendix B — Case Study",
+    "section": "How the graphs tell the story",
+    "text": "How the graphs tell the story\nThe first graph shows the shape of each front pocket. As readers scroll, the graph highlights the average shape for men’s and women’s jeans. Showing the individual pockets first lets readers see how much they vary. The averages then make it easier to see that the pockets differ more in depth than in width.\nIn the next graph, readers can click on a phone, a wallet, or another item to see which pockets it fits in. This graph brings the story back to the problem at the start. Readers have already seen that women’s pockets are smaller. Now they can see how that difference affects what they can carry.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "appx/case-study.html#how-the-story-ends",
+    "href": "appx/case-study.html#how-the-story-ends",
+    "title": "Appendix B — Case Study",
+    "section": "How the story ends",
+    "text": "How the story ends\nThe authors then compare skinny and straight jeans. Women’s front pockets are smaller in both skinny and straight jeans. The difference between men’s and women’s jeans is much smaller for back pockets. At the end, the authors give a short history of pockets in women’s clothing and explain why it matters to be able to carry things and keep both hands free.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "appx/case-study.html#source",
+    "href": "appx/case-study.html#source",
+    "title": "Appendix B — Case Study",
+    "section": "Source",
+    "text": "Source\nJan Diehm and Amber Thomas. “Women’s Pockets Are Inferior.” The Pudding, August 2018.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
