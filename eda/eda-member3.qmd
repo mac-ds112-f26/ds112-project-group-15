@@ -3,7 +3,7 @@
 title: "Minna - Exploratory Data Analysis"
 ---
 
-##question: How does age affect animal adoption at the Long Beach animal shelter?
+## Question: How does age affect animal adoption at the Long Beach animal shelter?
 
 ```{r}
 library(tidyverse)
