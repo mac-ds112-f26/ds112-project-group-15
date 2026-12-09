@@ -1,10 +1,98 @@
 ---
-title: "Report"
+title: "Cats vs. Dogs: Adoption at the Long Beach Animal Shelter"
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-Your report goes here.
-
 ```{r}
-# a test code chunk
+#| label: setup
+
+library(tidyverse)
+
+# Raw data is downloaded once with data/get_data.R
+longbeach <- read_csv("data/raw/longbeach.csv")
+austin <- read_csv("data/raw/austin_outcomes.csv")
 ```
 
+## Motivation
+
+Why we chose this topic and why it matters.
+
+## Research Questions
+
+1. Are cats or dogs more likely to be adopted at the Long Beach animal shelter?
+2. How do intake type, age, and season affect adoption?
+3. Why did adoption peak in 2022, and was it only in Long Beach?
+
+## Background
+
+Key terms the reader needs, such as intake, outcome, stray, owner surrender, and adoption rate.
+
+## Data
+
+We use two datasets:
+
+- **Long Beach Animal Care Services** intake and outcome records (2017-2024), from the City of Long Beach through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04).
+- **Austin Animal Center** outcome records for cats and dogs, from the [City of Austin Open Data Portal](https://data.austintexas.gov/d/9t4d-g238). We use it to compare Long Beach with another city shelter.
+
+```{r}
+#| label: tbl-data
+#| tbl-cap: "Datasets used in this report"
+
+tibble(
+  Dataset = c("Long Beach", "Austin"),
+  Rows = c(nrow(longbeach), nrow(austin)),
+  Columns = c(ncol(longbeach), ncol(austin))
+) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+## Data Insights
+
+### Cats vs. dogs
+
+### Intake type and age
+
+### Season
+
+### The 2022 peak: Long Beach vs. Austin
+
+```{r}
+#| label: fig-austin
+#| fig-cap: "Share of cats and dogs adopted, by the year they left the shelter"
+
+longbeach_year <- longbeach |>
+  filter(animal_type %in% c("cat", "dog"), !is.na(outcome_date)) |>
+  mutate(outcome_year = year(outcome_date)) |>
+  group_by(outcome_year) |>
+  summarize(adoption_rate = 100 * mean(outcome_type %in% "adoption")) |>
+  mutate(shelter = "Long Beach")
+
+austin_year <- austin |>
+  mutate(outcome_year = year(my(monthyear))) |>
+  group_by(outcome_year) |>
+  summarize(adoption_rate = 100 * mean(outcome_type %in% "Adoption")) |>
+  mutate(shelter = "Austin")
+
+bind_rows(longbeach_year, austin_year) |>
+  filter(outcome_year >= 2017, outcome_year <= 2024) |>
+  ggplot(aes(x = outcome_year, y = adoption_rate, color = shelter)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 2017:2024) +
+  labs(
+    title = "Adoption rates in Long Beach and Austin",
+    x = "Year the animal left the shelter",
+    y = "Adoption rate (%)",
+    color = "Shelter"
+  ) +
+  theme_minimal()
+```
+
+## Conclusions
+
+## Limitations and Future Work
+
+## References
