@@ -66,20 +66,32 @@ Among strays, dogs had a higher adoption rate than cats, at 26.6% compared with 
 The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.
 
 ```{r}
-cats_dogs |>
-  count(animal_type, outcome_type) |>
+outcome_share <- cats_dogs |>
+  mutate(outcome = case_when(
+    outcome_type %in% c("adoption", "rescue", "return to owner",
+                        "transfer", "euthanasia") ~ outcome_type,
+    TRUE ~ "other"
+  )) |>
+  count(animal_type, outcome) |>
   group_by(animal_type) |>
   mutate(percent = 100 * n / sum(n)) |>
-  ggplot(aes(x = percent, y = outcome_type, fill = animal_type)) +
-  geom_col() +
-  facet_wrap(~ animal_type) +
+  ungroup() |>
+  mutate(outcome = factor(outcome, levels = c("adoption", "rescue", "return to owner",
+                                              "transfer", "euthanasia", "other")))
+
+outcome_share |>
+  ggplot(aes(x = outcome, y = percent, fill = animal_type)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = paste0(round(percent), "%")),
+            position = position_dodge(width = 0.9), vjust = -0.4, size = 3.5) +
   labs(
-    title = "Outcome Distributions for Cats and Dogs",
-    x = "Percentage of records (%)",
-    y = "Outcome"
+    title = "How cats and dogs left the shelter",
+    x = "Outcome",
+    y = "Share of records (%)",
+    fill = "Animal type"
   ) +
   theme_minimal()
 ```
-The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.
+I put cats and dogs side by side for each outcome so they are easier to compare. Smaller outcomes are grouped into "other". The biggest gap is return to owner: about 29% of dogs went back to their owners, but only about 2% of cats. Cats were more often sent to rescue groups (about 28% vs. 15%) and were euthanized much more often (about 19% vs. 7%). Dogs were transferred to other shelters more often (about 19% vs. 12%). Although their adoption rates were similar, cats and dogs left the shelter in very different ways.
 
 Data source: [Long Beach Animal Shelter data from TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04).
