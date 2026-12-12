@@ -18,7 +18,7 @@ austin <- read_csv("data/raw/austin_outcomes.csv")
 
 ## Motivation
 
-Why we chose this topic and why it matters.
+Choosing between a cat and a dog is a common question for people who want a pet. We are interested in how this choice appears in shelter adoption records and whether cats and dogs have different adoption outcomes. Shelters have limited space and resources, so understanding these patterns could help them plan adoption efforts. We explored how adoption rates vary by species, intake type, age, and season at the Long Beach animal shelter. We also compared adoption trends in Long Beach and Austin to see whether the two shelters experienced similar changes over time.
 
 ## Research Questions
 
@@ -28,7 +28,9 @@ Why we chose this topic and why it matters.
 
 ## Background
 
-Key terms the reader needs, such as intake, outcome, stray, owner surrender, and adoption rate.
+An intake records an animal entering the shelter. Animals may arrive as strays or through owner surrender. An outcome records what happens afterward, such as adoption, return to owner, rescue, transfer, or euthanasia.
+
+In this report, the adoption rate is the percentage of records with a known outcome that ended in adoption. Our seasonal analysis groups animals by the season they entered the shelter. The comparison between Long Beach and Austin uses the year the animals left the shelter.
 
 ## Data
 
@@ -53,7 +55,86 @@ tibble(
 
 ### Cats vs. dogs
 
+```{r}
+cats_dogs <- longbeach |>
+  filter(
+    animal_type %in% c("cat", "dog"),
+    !is.na(outcome_type)
+  )
+
+adoption_rate <- cats_dogs |>
+  count(animal_type, outcome_type) |>
+  group_by(animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+adoption_rate |>
+  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +
+  geom_col(show.legend = FALSE) +
+  labs(
+    title = "Adoption Rates for Cats and Dogs",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
+adoption_rate
+```
+Among records with a known outcome, 24.45% of cat records and 26.61% of dog records ended in adoption. The overall adoption rates were fairly close. We then compared other outcomes to see whether cats and dogs had similar experiences beyond adoption.
+
+```{r}
+outcome_share <- cats_dogs |>
+  mutate(outcome = case_when(
+    outcome_type %in% c("adoption", "rescue", "return to owner",
+                        "transfer", "euthanasia") ~ outcome_type,
+    TRUE ~ "other"
+  )) |>
+  count(animal_type, outcome) |>
+  group_by(animal_type) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  ungroup() |>
+  mutate(outcome = factor(outcome, levels = c("adoption", "rescue", "return to owner",
+                                              "transfer", "euthanasia", "other")))
+
+outcome_share |>
+  ggplot(aes(x = outcome, y = percent, fill = animal_type)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = paste0(round(percent), "%")),
+            position = position_dodge(width = 0.9), vjust = -0.4, size = 3.5) +
+  labs(
+    title = "How cats and dogs left the shelter",
+    x = "Outcome",
+    y = "Share of records (%)",
+    fill = "Animal type"
+  ) +
+  theme_minimal()
+outcome_share
+```
+The largest difference was in return to owner, which accounted for about 30% of dog records and only 2% of cat records. Rescue accounted for about 28% of cat records and 15% of dog records. Cats also had a higher share of euthanasia outcomes, at about 19%, compared with 7% for dogs. These differences show the similar adoption rates does not show the patterns in other outcomes.
+
 ### Intake type and age
+
+```{r}
+intake_adoption <- cats_dogs |>
+  filter(intake_type %in% c("stray", "owner surrender")) |>
+  count(intake_type, animal_type, outcome_type) |>
+  group_by(intake_type, animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+intake_adoption
+
+intake_adoption |>
+  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +
+  geom_col() +
+  facet_wrap(~ intake_type) +
+  labs(
+    title = "The pattern changed by intake type",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
+```
+The adoption comparison also changed by intake type. Among animals surrendered by their owners, cats had a higher adoption rate than dogs, at 39.51% compared with 27.03%. Among strays, dogs had a higher adoption rate, at 26.99% compared with 22.84%. Dogs' adoption rates were approximately the same in these two intake groups, while cats' rates are different.
 
 ### Season
 
