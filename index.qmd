@@ -324,5 +324,8 @@ Overall, dogs were adopted slightly more often than cats at the Long Beach shelt
 
 ### Video
 
-<!-- TODO: after uploading the video, replace this line with the video shortcode and your YouTube/Loom link -->
-*Video coming soon.*
+<div style="position: relative; width: 100%; padding-top: 56.25%;">
+<iframe src="https://drive.google.com/file/d/19Ly44ppDyQykWaFjO8KSffxcAh7IPDEd/preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
+[Watch the video on Google Drive](https://drive.google.com/file/d/19Ly44ppDyQykWaFjO8KSffxcAh7IPDEd/view)
