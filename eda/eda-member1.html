@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Ruige A – How do adoption rates compare between cats and dogs at the Long Beach animal shelter? </title>
+<title>Ruige A – How do adoption rates compare between cats and dogs at the Long Beach animal shelter?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -309,7 +309,7 @@ cookieconsent.run({
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Team Name</a> 
+      <a href="../">Group 15</a> 
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -329,7 +329,7 @@ cookieconsent.run({
     <ul class="list-unstyled mt-1">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Report</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cats vs.&nbsp;Dogs: Adoption at the Long Beach Animal Shelter</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -509,19 +509,31 @@ cookieconsent.run({
 </section><section id="what-about-other-outcomes" class="level2"><h2 class="anchored" data-anchor-id="what-about-other-outcomes">What about other outcomes?</h2>
 <p>The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> percent, <span class="at">y =</span> outcome_type, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> animal_type) <span class="sc">+</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>    <span class="at">title =</span> <span class="st">"Outcome Distributions for Cats and Dogs"</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Percentage of records (%)"</span>,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Outcome"</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>outcome_share <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">outcome =</span> <span class="fu">case_when</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>    outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"rescue"</span>, <span class="st">"return to owner"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>                        <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>) <span class="sc">~</span> outcome_type,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"other"</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">count</span>(animal_type, outcome) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>  <span class="fu">mutate</span>(<span class="at">outcome =</span> <span class="fu">factor</span>(outcome, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"rescue"</span>, <span class="st">"return to owner"</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>                                              <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>, <span class="st">"other"</span>)))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>outcome_share <span class="sc">|&gt;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> outcome, <span class="at">y =</span> percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(percent), <span class="st">"%"</span>)),</span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.9</span>), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a>    <span class="at">title =</span> <span class="st">"How cats and dogs left the shelter"</span>,</span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a>    <span class="at">x =</span> <span class="st">"Outcome"</span>,</span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a>    <span class="at">y =</span> <span class="st">"Share of records (%)"</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -529,7 +541,7 @@ cookieconsent.run({
 </div>
 </div>
 </div>
-<p>The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.</p>
+<p>I put cats and dogs side by side for each outcome so they are easier to compare. Smaller outcomes are grouped into “other”. The biggest gap is return to owner: about 29% of dogs went back to their owners, but only about 2% of cats. Cats were more often sent to rescue groups (about 28% vs.&nbsp;15%) and were euthanized much more often (about 19% vs.&nbsp;7%). Dogs were transferred to other shelters more often (about 19% vs.&nbsp;12%). Although their adoption rates were similar, cats and dogs left the shelter in very different ways.</p>
 <p>Data source: <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04">Long Beach Animal Shelter data from TidyTuesday</a>.</p>
 
 
@@ -1004,8 +1016,8 @@ cookieconsent.run({
     }
   });
   </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Report">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Report</span></span>
+      <a href="../index.html" class="pagination-link" aria-label="Cats vs. Dogs: Adoption at the Long Beach Animal Shelter">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Cats vs.&nbsp;Dogs: Adoption at the Long Beach Animal Shelter</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1082,23 +1094,35 @@ cookieconsent.run({
 <span id="cb9-72"><a href="#cb9-72" aria-label="66"></a>The adoption rates were relatively close overall, so I compared the other outcomes for cats and dogs.</span>
 <span id="cb9-73"><a href="#cb9-73" aria-label="67"></a></span>
 <span id="cb9-76"><a href="#cb9-76" aria-label="68"></a><span class="in">```{r}</span></span>
-<span id="cb9-77"><a href="#cb9-77" aria-label="69"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb9-78"><a href="#cb9-78" aria-label="70"></a>  <span class="fu">count</span>(animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb9-79"><a href="#cb9-79" aria-label="71"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb9-80"><a href="#cb9-80" aria-label="72"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb9-81"><a href="#cb9-81" aria-label="73"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> percent, <span class="at">y =</span> outcome_type, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb9-82"><a href="#cb9-82" aria-label="74"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb9-83"><a href="#cb9-83" aria-label="75"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> animal_type) <span class="sc">+</span></span>
-<span id="cb9-84"><a href="#cb9-84" aria-label="76"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-85"><a href="#cb9-85" aria-label="77"></a>    <span class="at">title =</span> <span class="st">"Outcome Distributions for Cats and Dogs"</span>,</span>
-<span id="cb9-86"><a href="#cb9-86" aria-label="78"></a>    <span class="at">x =</span> <span class="st">"Percentage of records (%)"</span>,</span>
-<span id="cb9-87"><a href="#cb9-87" aria-label="79"></a>    <span class="at">y =</span> <span class="st">"Outcome"</span></span>
-<span id="cb9-88"><a href="#cb9-88" aria-label="80"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-89"><a href="#cb9-89" aria-label="81"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb9-90"><a href="#cb9-90" aria-label="82"></a><span class="in">```</span></span>
-<span id="cb9-91"><a href="#cb9-91" aria-label="83"></a>The most common outcome for cats is rescue, at about 28%, and the most common outcome for dogs is return to owner, at about 29%. Euthanasia also made up a larger share of cat records, at about 19%, compared with about 7% for dogs. Although their adoption rates were similar, cats and dogs had different rates in their other outcomes.</span>
-<span id="cb9-92"><a href="#cb9-92" aria-label="84"></a></span>
-<span id="cb9-93"><a href="#cb9-93" aria-label="85"></a>Data source: <span class="co">[</span><span class="ot">Long Beach Animal Shelter data from TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04)</span>.</span>
+<span id="cb9-77"><a href="#cb9-77" aria-label="69"></a>outcome_share <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb9-78"><a href="#cb9-78" aria-label="70"></a>  <span class="fu">mutate</span>(<span class="at">outcome =</span> <span class="fu">case_when</span>(</span>
+<span id="cb9-79"><a href="#cb9-79" aria-label="71"></a>    outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"rescue"</span>, <span class="st">"return to owner"</span>,</span>
+<span id="cb9-80"><a href="#cb9-80" aria-label="72"></a>                        <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>) <span class="sc">~</span> outcome_type,</span>
+<span id="cb9-81"><a href="#cb9-81" aria-label="73"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"other"</span></span>
+<span id="cb9-82"><a href="#cb9-82" aria-label="74"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb9-83"><a href="#cb9-83" aria-label="75"></a>  <span class="fu">count</span>(animal_type, outcome) <span class="sc">|&gt;</span></span>
+<span id="cb9-84"><a href="#cb9-84" aria-label="76"></a>  <span class="fu">group_by</span>(animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-85"><a href="#cb9-85" aria-label="77"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb9-86"><a href="#cb9-86" aria-label="78"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-87"><a href="#cb9-87" aria-label="79"></a>  <span class="fu">mutate</span>(<span class="at">outcome =</span> <span class="fu">factor</span>(outcome, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"rescue"</span>, <span class="st">"return to owner"</span>,</span>
+<span id="cb9-88"><a href="#cb9-88" aria-label="80"></a>                                              <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>, <span class="st">"other"</span>)))</span>
+<span id="cb9-89"><a href="#cb9-89" aria-label="81"></a></span>
+<span id="cb9-90"><a href="#cb9-90" aria-label="82"></a>outcome_share <span class="sc">|&gt;</span></span>
+<span id="cb9-91"><a href="#cb9-91" aria-label="83"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> outcome, <span class="at">y =</span> percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb9-92"><a href="#cb9-92" aria-label="84"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb9-93"><a href="#cb9-93" aria-label="85"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(percent), <span class="st">"%"</span>)),</span>
+<span id="cb9-94"><a href="#cb9-94" aria-label="86"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.9</span>), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb9-95"><a href="#cb9-95" aria-label="87"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-96"><a href="#cb9-96" aria-label="88"></a>    <span class="at">title =</span> <span class="st">"How cats and dogs left the shelter"</span>,</span>
+<span id="cb9-97"><a href="#cb9-97" aria-label="89"></a>    <span class="at">x =</span> <span class="st">"Outcome"</span>,</span>
+<span id="cb9-98"><a href="#cb9-98" aria-label="90"></a>    <span class="at">y =</span> <span class="st">"Share of records (%)"</span>,</span>
+<span id="cb9-99"><a href="#cb9-99" aria-label="91"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb9-100"><a href="#cb9-100" aria-label="92"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-101"><a href="#cb9-101" aria-label="93"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-102"><a href="#cb9-102" aria-label="94"></a><span class="in">```</span></span>
+<span id="cb9-103"><a href="#cb9-103" aria-label="95"></a>I put cats and dogs side by side for each outcome so they are easier to compare. Smaller outcomes are grouped into "other". The biggest gap is return to owner: about 29% of dogs went back to their owners, but only about 2% of cats. Cats were more often sent to rescue groups (about 28% vs. 15%) and were euthanized much more often (about 19% vs. 7%). Dogs were transferred to other shelters more often (about 19% vs. 12%). Although their adoption rates were similar, cats and dogs left the shelter in very different ways.</span>
+<span id="cb9-104"><a href="#cb9-104" aria-label="96"></a></span>
+<span id="cb9-105"><a href="#cb9-105" aria-label="97"></a>Data source: <span class="co">[</span><span class="ot">Long Beach Animal Shelter data from TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04)</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
