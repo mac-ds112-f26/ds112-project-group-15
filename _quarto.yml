@@ -10,6 +10,8 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - "assets/slides.pdf"
   # resources:  # in case something was not included in rendered site automatically
   #   - "data/*"
   #   - "images/*"
@@ -45,7 +47,7 @@ book:
       # footer text
 
   sidebar:
-    title: "Team Name"
+    title: "Group 15"
     logo: assets/sidebar-logo.png
     logo-alt: "Random negative space illustration"
     collapse-level: 2
