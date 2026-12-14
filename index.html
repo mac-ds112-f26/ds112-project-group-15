@@ -389,6 +389,9 @@ cookieconsent.run({
   <li><a href="#the-2022-peak-long-beach-vs.-austin" id="toc-the-2022-peak-long-beach-vs.-austin" class="nav-link" data-scroll-target="#the-2022-peak-long-beach-vs.-austin">The 2022 peak: Long Beach vs.&nbsp;Austin</a></li>
   </ul>
 </li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li>
 <a href="#presentation" id="toc-presentation" class="nav-link" data-scroll-target="#presentation">Presentation</a>
   <ul class="collapse">
@@ -396,9 +399,6 @@ cookieconsent.run({
   <li><a href="#video" id="toc-video" class="nav-link" data-scroll-target="#video">Video</a></li>
   </ul>
 </li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
-  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -438,7 +438,9 @@ cookieconsent.run({
 <li>Are cats or dogs more likely to be adopted at the Long Beach animal shelter?</li>
 <li>How do intake type, age, and season affect adoption?</li>
 <li>Why did adoption peak in 2022, and was it only in Long Beach?</li>
-</ol></section><section id="background" class="level2"><h2 class="anchored" data-anchor-id="background">Background</h2>
+</ol>
+<p>Our goal is to show that the answer to “cats or dogs?” depends on the situation, and to explain the sudden jump in adoptions in 2022.</p>
+</section><section id="background" class="level2"><h2 class="anchored" data-anchor-id="background">Background</h2>
 <p>An intake records an animal entering the shelter. Animals may arrive as strays or through owner surrender. An outcome records what happens afterward, such as adoption, return to owner, rescue, transfer, or euthanasia.</p>
 <p>In this report, the adoption rate is the percentage of records with a known outcome that ended in adoption. Our seasonal analysis groups animals by the season they entered the shelter. The comparison between Long Beach and Austin uses the year the animals left the shelter.</p>
 </section><section id="data" class="level2"><h2 class="anchored" data-anchor-id="data">Data</h2>
@@ -447,7 +449,7 @@ cookieconsent.run({
 <li>
 <strong>Long Beach Animal Care Services.</strong> The City of Long Beach records every animal that enters its shelter: the animal type, birth date, intake date and type (e.g., stray or owner surrender), and the outcome date and type (e.g., adoption or transfer). The records cover 2017 to 2024 and were collected by shelter staff as part of daily operations.</li>
 <li>
-<strong>Austin Animal Center.</strong> The City of Austin records the outcome of every animal that leaves its shelter, including the date, outcome type, animal type, and age. The records start in 2013 and are updated regularly. We use them to compare Long Beach with another large city shelter.</li>
+<strong>Austin Animal Center.</strong> The City of Austin records the outcome of every animal that leaves its shelter, including the date, outcome type, animal type, and age. The city collects these records to track shelter outcomes and publishes them as open data. The records start in 2013 and are updated regularly. We use them to compare Long Beach with another large city shelter.</li>
 </ul></section><section id="data-acquisition" class="level3"><h3 class="anchored" data-anchor-id="data-acquisition">Data acquisition</h3>
 <ul>
 <li>We downloaded the Long Beach data as a CSV file from <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04">TidyTuesday</a> (2025-03-04), which republishes the City of Long Beach’s open data.</li>
@@ -496,18 +498,18 @@ Table&nbsp;1: Datasets used in this report
 <section id="cats-vs.-dogs" class="level3"><h3 class="anchored" data-anchor-id="cats-vs.-dogs">Cats vs.&nbsp;dogs</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<figcaption>Share of cats and dogs adopted, all years</figcaption></figure>
 </div>
 </div>
 </div>
-<p>Among records with a known outcome, 24.45% of cat records and 26.61% of dog records ended in adoption. The overall adoption rates were fairly close. We then compared other outcomes to see whether cats and dogs had similar experiences beyond adoption.</p>
+<p>Among records with a known outcome, about 24% of cat records and 27% of dog records ended in adoption. The overall adoption rates were fairly close. We then compared other outcomes to see whether cats and dogs had similar experiences beyond adoption.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<figcaption>Outcomes for cats and dogs at the Long Beach shelter</figcaption></figure>
 </div>
 </div>
 </div>
@@ -515,18 +517,18 @@ Table&nbsp;1: Datasets used in this report
 </section><section id="intake-type-and-age" class="level3"><h3 class="anchored" data-anchor-id="intake-type-and-age">Intake type and age</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<figcaption>Adoption rate by intake type</figcaption></figure>
 </div>
 </div>
 </div>
-<p>The adoption comparison also changed by intake type. Among animals surrendered by their owners, cats had a higher adoption rate than dogs, at 39.51% compared with 27.03%. Among strays, dogs had a higher adoption rate, at 26.99% compared with 22.84%. Dogs had about the same adoption rate in both groups, while cats did much better when surrendered by their owners.</p>
+<p>The adoption comparison also changed by intake type. Among animals surrendered by their owners, cats had a higher adoption rate than dogs, at about 40% compared with 27%. Among strays, dogs had a higher adoption rate, at about 27% compared with 23%. Dogs had about the same adoption rate in both groups, while cats did much better when surrendered by their owners.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<figcaption>Adoption rate by age at intake</figcaption></figure>
 </div>
 </div>
 </div>
@@ -534,13 +536,13 @@ Table&nbsp;1: Datasets used in this report
 </section><section id="season" class="level3"><h3 class="anchored" data-anchor-id="season">Season</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<figcaption>Adoption rate by season of intake</figcaption></figure>
 </div>
 </div>
 </div>
-<p>Animals that arrived in winter had the lowest adoption rate for both cats and dogs, at about 23%. Dogs did best in summer (about 30%) and cats did best in fall (about 26%). Dogs had a higher rate than cats in every season.</p>
+<p>Animals that arrived in winter had the lowest adoption rate for both cats and dogs, at about 23%. Dogs did best in summer (about 30%) and cats did best in fall (about 26%). Dogs had a higher rate than cats in every season. This matters because shelters could plan extra adoption events in winter, when animals are least likely to find homes.</p>
 </section><section id="the-2022-peak-long-beach-vs.-austin" class="level3"><h3 class="anchored" data-anchor-id="the-2022-peak-long-beach-vs.-austin">The 2022 peak: Long Beach vs.&nbsp;Austin</h3>
 <div class="cell">
 <div class="cell-output-display">
@@ -554,15 +556,22 @@ Figure&nbsp;1: Share of cats and dogs adopted, by the year they left the shelter
 </div>
 </div>
 </div>
-<p>In Long Beach, the adoption rate jumped from about 19% in 2019 to about 40% in 2022, then dipped slightly. Austin’s rate also rose over this period, from about 49% to 59%, but much more slowly and without a peak in 2022. This suggests the 2022 jump was mostly a local change in Long Beach. Our EDA found that Long Beach took in far fewer animals during COVID and sent fewer animals to other organizations, and the City of Long Beach reported a record number of adoptions in 2022 after expanding outreach and adoption events.</p>
-</section></section><section id="presentation" class="level2"><h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
-<section id="slides" class="level3"><h3 class="anchored" data-anchor-id="slides">Slides</h3>
-<embed src="assets/slides.pdf" type="application/pdf" width="100%" height="500px"><p><a href="assets/slides.pdf">Open the slides (PDF)</a></p>
-</section><section id="video" class="level3"><h3 class="anchored" data-anchor-id="video">Video</h3>
-<!-- TODO: after uploading the video, replace this line with the video shortcode and your YouTube/Loom link -->
-<p><em>Video coming soon.</em></p>
+<p>In Long Beach, the adoption rate jumped from about 19% in 2019 to about 40% in 2022, then dipped slightly. Austin’s rate also rose over this period, from about 49% to 59%, but much more slowly and without a peak in 2022. This suggests the 2022 jump was mostly a local change in Long Beach. This was the most surprising finding in our analysis, because the change over the years is much larger than any difference between cats and dogs.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-peak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-peak-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: How cats and dogs left the Long Beach shelter, by year
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Two changes in our data help explain the peak. First, the shelter took in far fewer cats and dogs during COVID: about 3,500 a year before 2020, then about 1,800 in 2020 and 1,300 in 2021, before rising back to about 2,800 in 2022. Second, fewer animals were sent to other organizations. Transfers fell from about 25% of records in 2017-2019 to about 9% in 2022, while adoptions rose to about 40% (<a href="#fig-peak" class="quarto-xref">Figure&nbsp;<span>2</span></a>). The City of Long Beach also reported a record 1,968 adoptions in 2022 after adding staff and holding more offsite adoption events. Our data cannot prove the exact cause, but the timing lines up. For shelters, this suggests that local programs can change adoption outcomes a lot.</p>
 </section></section><section id="conclusions" class="level2"><h2 class="anchored" data-anchor-id="conclusions">Conclusions</h2>
-<p>Overall, dogs were adopted slightly more often than cats at the Long Beach shelter (about 27% vs.&nbsp;24%). But the answer depends on the situation: owner-surrendered cats and young dogs had the best chances, and animals arriving in winter had the lowest adoption rates. Cats and dogs also left the shelter in different ways, with dogs much more often returned to their owners. Finally, adoption peaked in Long Beach in 2022, and the comparison with Austin suggests this was driven by local changes rather than a general trend.</p>
+<p>Overall, dogs were adopted slightly more often than cats at the Long Beach shelter (about 27% vs.&nbsp;24%). But the answer depends on the situation: owner-surrendered cats and young dogs had the best chances, and animals arriving in winter had the lowest adoption rates. Cats and dogs also left the shelter in different ways, with dogs much more often returned to their owners. Finally, adoption peaked in Long Beach in 2022, when the shelter had fewer intakes, sent fewer animals elsewhere, and expanded its adoption programs. Austin did not show the same peak, so this looks like a local change rather than a general trend.</p>
 </section><section id="limitations-and-future-work" class="level2"><h2 class="anchored" data-anchor-id="limitations-and-future-work">Limitations and Future Work</h2>
 <ul>
 <li>We mainly studied one shelter, so the results may not apply to other places.</li>
@@ -576,14 +585,19 @@ Figure&nbsp;1: Share of cats and dogs adopted, by the year they left the shelter
 </li>
 <li>City of Austin Open Data Portal. Austin Animal Center Outcomes. <a href="https://data.austintexas.gov/d/9t4d-g238" class="uri">https://data.austintexas.gov/d/9t4d-g238</a>
 </li>
-<li>City of Long Beach. “Long Beach Animal Care Services Sets Record for Pet Placements in 2022.” <a href="https://www.longbeach.gov" class="uri">https://www.longbeach.gov</a>
+<li>City of Long Beach (2023). “Long Beach Animal Care Services Hits Highest Adoption Rate Ever, Surpasses 2024 Strategic Plan Goal.” <a href="https://longbeach.gov/press-releases/long-beach-animal-care-services-hits-highest-adoption-rate-ever-surpasses-2024--strategic-plan-goal/" class="uri">https://longbeach.gov/press-releases/long-beach-animal-care-services-hits-highest-adoption-rate-ever-surpasses-2024--strategic-plan-goal/</a>
 </li>
 <li>Best Friends Animal Society. National shelter data. <a href="https://bestfriends.org/no-kill-2025/animal-shelter-statistics" class="uri">https://bestfriends.org/no-kill-2025/animal-shelter-statistics</a>
 </li>
-</ul>
+</ul></section><section id="presentation" class="level2"><h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
+<section id="slides" class="level3"><h3 class="anchored" data-anchor-id="slides">Slides</h3>
+<embed src="assets/slides.pdf" type="application/pdf" width="100%" height="500px"><p><a href="assets/slides.pdf">Open the slides (PDF)</a></p>
+</section><section id="video" class="level3"><h3 class="anchored" data-anchor-id="video">Video</h3>
+<!-- TODO: after uploading the video, replace this line with the video shortcode and your YouTube/Loom link -->
+<p><em>Video coming soon.</em></p>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
