@@ -1,10 +1,331 @@
 ---
-title: "Report"
+title: "Cats vs. Dogs: Adoption at the Long Beach Animal Shelter"
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  html:
+    code-tools: false
 ---
 
-Your report goes here.
-
 ```{r}
-# a test code chunk
+#| echo: false
+#| label: setup
+
+library(tidyverse)
+
+# Raw data is downloaded once with data/get_data.R
+longbeach <- read_csv("data/raw/longbeach.csv")
+austin <- read_csv("data/raw/austin_outcomes.csv")
 ```
 
+## Motivation
+
+Choosing between a cat and a dog is a common question for people who want a pet. We are interested in how this choice appears in shelter adoption records and whether cats and dogs have different adoption outcomes. Shelters have limited space and resources, so understanding these patterns could help them plan adoption efforts. We explored how adoption rates vary by species, intake type, age, and season at the Long Beach animal shelter. We also compared adoption trends in Long Beach and Austin to see whether the two shelters experienced similar changes over time.
+
+## Research Questions
+
+1. Are cats or dogs more likely to be adopted at the Long Beach animal shelter?
+2. How do intake type, age, and season affect adoption?
+3. Why did adoption peak in 2022, and was it only in Long Beach?
+
+Our goal is to show that the answer to "cats or dogs?" depends on the situation, and to explain the sudden jump in adoptions in 2022.
+
+## Background
+
+An intake records an animal entering the shelter. Animals may arrive as strays or through owner surrender. An outcome records what happens afterward, such as adoption, return to owner, rescue, transfer, or euthanasia.
+
+In this report, the adoption rate is the percentage of records with a known outcome that ended in adoption. Our seasonal analysis groups animals by the season they entered the shelter. The comparison between Long Beach and Austin uses the year the animals left the shelter.
+
+## Data
+
+### Data collection
+
+- **Long Beach Animal Care Services.** The City of Long Beach records every animal that enters its shelter: the animal type, birth date, intake date and type (e.g., stray or owner surrender), and the outcome date and type (e.g., adoption or transfer). The records cover 2017 to 2024 and were collected by shelter staff as part of daily operations.
+- **Austin Animal Center.** The City of Austin records the outcome of every animal that leaves its shelter, including the date, outcome type, animal type, and age. The city collects these records to track shelter outcomes and publishes them as open data. The records start in 2013 and are updated regularly. We use them to compare Long Beach with another large city shelter.
+
+### Data acquisition
+
+- We downloaded the Long Beach data as a CSV file from [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04) (2025-03-04), which republishes the City of Long Beach's open data.
+- We downloaded the Austin data from the [City of Austin Open Data Portal](https://data.austintexas.gov/d/9t4d-g238) using its API, keeping only cats and dogs.
+- Both downloads are in `data/get_data.R`, and the raw files are saved in `data/raw/`.
+
+### Data understanding
+
+The Long Beach data has about 30,000 records and 22 variables, and cats and dogs make up about 80% of them (23,913 records). The Austin data has about 164,000 cat and dog records and 12 variables (@tbl-data). Most variables are dates or categories, such as animal type, intake type, and outcome type.
+
+Before the analysis, we:
+
+- kept only cats and dogs, and removed the 181 Long Beach records with no outcome;
+- calculated age at intake from the birth date and removed records with missing or negative ages;
+- grouped intake months into seasons (Winter = Dec-Feb, Spring = Mar-May, Summer = Jun-Aug, Fall = Sep-Nov);
+- took the outcome year from the outcome date in Long Beach and from the month-year column in Austin.
+
+```{r}
+#| echo: false
+#| label: tbl-data
+#| tbl-cap: "Datasets used in this report"
+
+tibble(
+  Dataset = c("Long Beach", "Austin"),
+  Rows = c(nrow(longbeach), nrow(austin)),
+  Columns = c(ncol(longbeach), ncol(austin))
+) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+## Data Insights
+
+### Cats vs. dogs
+
+```{r}
+#| echo: false
+#| fig-cap: "Share of cats and dogs adopted, all years"
+cats_dogs <- longbeach |>
+  filter(
+    animal_type %in% c("cat", "dog"),
+    !is.na(outcome_type)
+  )
+
+adoption_rate <- cats_dogs |>
+  count(animal_type, outcome_type) |>
+  group_by(animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+adoption_rate |>
+  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +
+  geom_col(show.legend = FALSE) +
+  labs(
+    title = "Adoption Rates for Cats and Dogs",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
+```
+
+Among records with a known outcome, about 24% of cat records and 27% of dog records ended in adoption. The overall adoption rates were fairly close. We then compared other outcomes to see whether cats and dogs had similar experiences beyond adoption.
+
+```{r}
+#| echo: false
+#| fig-cap: "Outcomes for cats and dogs at the Long Beach shelter"
+outcome_share <- cats_dogs |>
+  mutate(outcome = case_when(
+    outcome_type %in% c("adoption", "rescue", "return to owner",
+                        "transfer", "euthanasia") ~ outcome_type,
+    TRUE ~ "other"
+  )) |>
+  count(animal_type, outcome) |>
+  group_by(animal_type) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  ungroup() |>
+  mutate(outcome = factor(outcome, levels = c("adoption", "rescue", "return to owner",
+                                              "transfer", "euthanasia", "other")))
+
+outcome_share |>
+  ggplot(aes(x = outcome, y = percent, fill = animal_type)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = paste0(round(percent), "%")),
+            position = position_dodge(width = 0.9), vjust = -0.4, size = 3.5) +
+  labs(
+    title = "How cats and dogs left the shelter",
+    x = "Outcome",
+    y = "Share of records (%)",
+    fill = "Animal type"
+  ) +
+  theme_minimal()
+```
+
+The largest difference was in return to owner, which accounted for about 30% of dog records and only 2% of cat records. Rescue accounted for about 28% of cat records and 15% of dog records. Cats also had a higher share of euthanasia outcomes, at about 19%, compared with 7% for dogs. So even though their adoption rates are similar, cats and dogs leave the shelter in very different ways.
+
+### Intake type and age
+
+```{r}
+#| echo: false
+#| fig-cap: "Adoption rate by intake type"
+intake_adoption <- cats_dogs |>
+  filter(intake_type %in% c("stray", "owner surrender")) |>
+  count(intake_type, animal_type, outcome_type) |>
+  group_by(intake_type, animal_type) |>
+  mutate(adoption_percent = 100 * n / sum(n)) |>
+  filter(outcome_type == "adoption")
+
+intake_adoption |>
+  ggplot(aes(x = animal_type, y = adoption_percent, fill = animal_type)) +
+  geom_col() +
+  facet_wrap(~ intake_type) +
+  labs(
+    title = "The pattern changed by intake type",
+    x = "Animal type",
+    y = "Adoption rate (%)"
+  ) +
+  theme_minimal()
+```
+
+The adoption comparison also changed by intake type. Among animals surrendered by their owners, cats had a higher adoption rate than dogs, at about 40% compared with 27%. Among strays, dogs had a higher adoption rate, at about 27% compared with 23%. Dogs had about the same adoption rate in both groups, while cats did much better when surrendered by their owners.
+
+```{r}
+#| echo: false
+#| fig-cap: "Adoption rate by age at intake"
+age_adoption <- cats_dogs |>
+  filter(!is.na(dob)) |>
+  mutate(age = as.numeric(intake_date - dob) / 365) |>
+  filter(age >= 0) |>
+  mutate(age_group = case_when(
+    age < 1 ~ "Under 1",
+    age < 3 ~ "1-2",
+    age < 7 ~ "3-6",
+    TRUE ~ "7+"
+  ),
+  age_group = factor(age_group, levels = c("Under 1", "1-2", "3-6", "7+"))) |>
+  group_by(animal_type, age_group) |>
+  summarize(adoption_percent = 100 * mean(outcome_type == "adoption"), .groups = "drop")
+
+age_adoption |>
+  ggplot(aes(x = age_group, y = adoption_percent, fill = animal_type)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Young dogs were adopted most often",
+    x = "Age at intake (years)",
+    y = "Adoption rate (%)",
+    fill = "Animal type"
+  ) +
+  theme_minimal()
+```
+
+Age mattered much more for dogs. About 33-34% of dogs under 3 were adopted, but only about 15% of dogs 7 and older. For cats, the rates stayed between about 20% and 27% across age groups.
+
+### Season
+
+```{r}
+#| echo: false
+#| fig-cap: "Adoption rate by season of intake"
+season_adoption <- cats_dogs |>
+  mutate(
+    intake_month = month(intake_date),
+    season = case_when(
+      intake_month %in% c(12, 1, 2) ~ "Winter",
+      intake_month %in% 3:5 ~ "Spring",
+      intake_month %in% 6:8 ~ "Summer",
+      TRUE ~ "Fall"
+    ),
+    season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall"))
+  ) |>
+  group_by(animal_type, season) |>
+  summarize(adoption_percent = 100 * mean(outcome_type == "adoption"), .groups = "drop")
+
+season_adoption |>
+  ggplot(aes(x = season, y = adoption_percent, fill = animal_type)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Animals arriving in winter were adopted the least",
+    x = "Season of intake",
+    y = "Adoption rate (%)",
+    fill = "Animal type"
+  ) +
+  theme_minimal()
+```
+
+Animals that arrived in winter had the lowest adoption rate for both cats and dogs, at about 23%. Dogs did best in summer (about 30%) and cats did best in fall (about 26%). Dogs had a higher rate than cats in every season. This matters because shelters could plan extra adoption events in winter, when animals are least likely to find homes.
+
+### The 2022 peak: Long Beach vs. Austin
+
+```{r}
+#| echo: false
+#| label: fig-austin
+#| fig-cap: "Share of cats and dogs adopted, by the year they left the shelter"
+
+longbeach_year <- longbeach |>
+  filter(animal_type %in% c("cat", "dog"), !is.na(outcome_date)) |>
+  mutate(outcome_year = year(outcome_date)) |>
+  group_by(outcome_year) |>
+  summarize(adoption_rate = 100 * mean(outcome_type %in% "adoption")) |>
+  mutate(shelter = "Long Beach")
+
+austin_year <- austin |>
+  mutate(outcome_year = year(my(monthyear))) |>
+  group_by(outcome_year) |>
+  summarize(adoption_rate = 100 * mean(outcome_type %in% "Adoption")) |>
+  mutate(shelter = "Austin")
+
+bind_rows(longbeach_year, austin_year) |>
+  filter(outcome_year >= 2017, outcome_year <= 2024) |>
+  ggplot(aes(x = outcome_year, y = adoption_rate, color = shelter)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 2017:2024) +
+  labs(
+    title = "Adoption rates in Long Beach and Austin",
+    x = "Year the animal left the shelter",
+    y = "Adoption rate (%)",
+    color = "Shelter"
+  ) +
+  theme_minimal()
+```
+
+In Long Beach, the adoption rate jumped from about 19% in 2019 to about 40% in 2022, then dipped slightly. Austin's rate also rose over this period, from about 49% to 59%, but much more slowly and without a peak in 2022. This suggests the 2022 jump was mostly a local change in Long Beach. This was the most surprising finding in our analysis, because the change over the years is much larger than any difference between cats and dogs.
+
+```{r}
+#| echo: false
+#| label: fig-peak
+#| fig-cap: "How cats and dogs left the Long Beach shelter, by year"
+
+longbeach |>
+  filter(animal_type %in% c("cat", "dog"), !is.na(outcome_date)) |>
+  mutate(outcome_year = year(outcome_date)) |>
+  count(outcome_year, outcome_type) |>
+  group_by(outcome_year) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  ungroup() |>
+  filter(outcome_type %in% c("adoption", "transfer", "euthanasia")) |>
+  ggplot(aes(x = outcome_year, y = percent, color = outcome_type)) +
+  geom_line() +
+  geom_point() +
+  geom_vline(xintercept = 2022, linetype = "dashed", color = "gray50") +
+  scale_x_continuous(breaks = 2017:2024) +
+  labs(
+    title = "More adoptions, fewer transfers after 2019",
+    x = "Year the animal left the shelter",
+    y = "Share of records (%)",
+    color = "Outcome"
+  ) +
+  theme_minimal()
+```
+
+Two changes in our data help explain the peak. First, the shelter took in far fewer cats and dogs during COVID: about 3,500 a year before 2020, then about 1,800 in 2020 and 1,300 in 2021, before rising back to about 2,800 in 2022. Second, fewer animals were sent to other organizations. Transfers fell from about 25% of records in 2017-2019 to about 9% in 2022, while adoptions rose to about 40% (@fig-peak). The City of Long Beach also reported a record 1,968 adoptions in 2022 after adding staff and holding more offsite adoption events. Our data cannot prove the exact cause, but the timing lines up. For shelters, this suggests that local programs can change adoption outcomes a lot.
+
+## Conclusions
+
+Overall, dogs were adopted slightly more often than cats at the Long Beach shelter (about 27% vs. 24%). But the answer depends on the situation: owner-surrendered cats and young dogs had the best chances, and animals arriving in winter had the lowest adoption rates. Cats and dogs also left the shelter in different ways, with dogs much more often returned to their owners. Finally, adoption peaked in Long Beach in 2022, when the shelter had fewer intakes, sent fewer animals elsewhere, and expanded its adoption programs. Austin did not show the same peak, so this looks like a local change rather than a general trend.
+
+## Limitations and Future Work
+
+- We mainly studied one shelter, so the results may not apply to other places.
+- Our data shows when adoption rates changed, but it cannot prove why.
+- Some records are missing birth dates or outcomes, so the age analysis uses fewer animals.
+- Austin's data only has outcome records, so we could only compare yearly adoption rates.
+- In the future, we could add more shelters or look at other factors such as breed or health condition.
+
+## References
+
+- City of Long Beach Animal Care Services. Long Beach Animal Shelter data, via TidyTuesday (2025-03-04). <https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04>
+- City of Austin Open Data Portal. Austin Animal Center Outcomes. <https://data.austintexas.gov/d/9t4d-g238>
+- City of Long Beach (2023). "Long Beach Animal Care Services Hits Highest Adoption Rate Ever, Surpasses 2024 Strategic Plan Goal." <https://longbeach.gov/press-releases/long-beach-animal-care-services-hits-highest-adoption-rate-ever-surpasses-2024--strategic-plan-goal/>
+- Best Friends Animal Society. National shelter data. <https://bestfriends.org/no-kill-2025/animal-shelter-statistics>
+
+## Presentation
+
+### Slides
+
+<embed src="assets/slides.pdf" type="application/pdf" width="100%" height="500px">
+
+[Open the slides (PDF)](assets/slides.pdf)
+
+### Video
+
+<div style="position: relative; width: 100%; padding-top: 56.25%;">
+<iframe src="https://drive.google.com/file/d/19Ly44ppDyQykWaFjO8KSffxcAh7IPDEd/preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
+[Watch the video on Google Drive](https://drive.google.com/file/d/19Ly44ppDyQykWaFjO8KSffxcAh7IPDEd/view)
