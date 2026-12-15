@@ -2,20 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Daniel D – How do adoption rates compare between cats and dogs at the Long Beach animal shelter?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -76,14 +73,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-aa768d0510026dbab67ce2f8e698749f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ce494e159dae1eb1aeb2beb157b73888.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-aa768d0510026dbab67ce2f8e698749f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -428,39 +425,39 @@ cookieconsent.run({
 </header><section id="question" class="level2"><h2 class="anchored" data-anchor-id="question">Question</h2>
 <p>How do adoption rates for cats and dogs change by season at the Long Beach animal shelter?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>    <span class="at">intake_month =</span> <span class="fu">month</span>(intake_date, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>    <span class="at">intake_year =</span> <span class="fu">year</span>(intake_date),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(</span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Jan"</span>, <span class="st">"Feb"</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>) <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Jun"</span>, <span class="st">"Jul"</span>, <span class="st">"Aug"</span>) <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>) <span class="sc">~</span> <span class="st">"Fall"</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>    ),</span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Winter"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>))</span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3"></a></span>
+<span id="cb1-4"><a href="#cb1-4"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-7"><a href="#cb1-7"></a>    <span class="at">intake_month =</span> <span class="fu">month</span>(intake_date, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-8"><a href="#cb1-8"></a>    <span class="at">intake_year =</span> <span class="fu">year</span>(intake_date),</span>
+<span id="cb1-9"><a href="#cb1-9"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(</span>
+<span id="cb1-10"><a href="#cb1-10"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Jan"</span>, <span class="st">"Feb"</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>) <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Jun"</span>, <span class="st">"Jul"</span>, <span class="st">"Aug"</span>) <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>) <span class="sc">~</span> <span class="st">"Fall"</span></span>
+<span id="cb1-14"><a href="#cb1-14"></a>    ),</span>
+<span id="cb1-15"><a href="#cb1-15"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Winter"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>))</span>
+<span id="cb1-16"><a href="#cb1-16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>I grouped animals by the month they arrived at the shelter (<code>intake_date</code>) and used that to create a season variable.</p>
 </section><section id="when-do-animals-arrive" class="level2"><h2 class="anchored" data-anchor-id="when-do-animals-arrive">When do animals arrive?</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">count</span>(animal_type, intake_month) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_month, <span class="at">y =</span> n, <span class="at">color =</span> animal_type, <span class="at">group =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>  <span class="fu">labs</span>(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>    <span class="at">title =</span> <span class="st">"Cat intakes spike in late spring"</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Month of intake"</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a>  <span class="fu">count</span>(animal_type, intake_month) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_month, <span class="at">y =</span> n, <span class="at">color =</span> animal_type, <span class="at">group =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-7"><a href="#cb2-7"></a>    <span class="at">title =</span> <span class="st">"Cat intakes spike in late spring"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8"></a>    <span class="at">x =</span> <span class="st">"Month of intake"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
+<span id="cb2-11"><a href="#cb2-11"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
@@ -471,13 +468,13 @@ cookieconsent.run({
 <p>Dog intakes stay fairly steady all year, at about 700 to 900 per month. Cat intakes jump from about 600 in winter to about 1,800 in May and June, probably because of kitten season. This means the shelter has many more cats to place in late spring and summer.</p>
 </section><section id="adoption-rates-by-season" class="level2"><h2 class="anchored" data-anchor-id="adoption-rates-by-season">Adoption rates by season</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>season_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>season_adoption</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a>season_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6"></a></span>
+<span id="cb3-7"><a href="#cb3-7"></a>season_adoption</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 5
 # Groups:   season, animal_type [8]
@@ -492,16 +489,16 @@ cookieconsent.run({
 7 Fall   cat         adoption       961             26.1
 8 Fall   dog         adoption       656             26.8</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>season_adoption <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>    <span class="at">title =</span> <span class="st">"Animals arriving in winter were adopted the least"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>season_adoption <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-5"><a href="#cb5-5"></a>    <span class="at">title =</span> <span class="st">"Animals arriving in winter were adopted the least"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb5-9"><a href="#cb5-9"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
@@ -512,21 +509,21 @@ cookieconsent.run({
 <p>For both cats and dogs, animals that arrived in winter had the lowest adoption rate (22.1% for cats and 22.7% for dogs). Dogs did best in summer (29.3%) and cats did best in fall (26.1%). Dogs had a higher adoption rate than cats in every season, but the gap was largest in summer.</p>
 </section><section id="does-the-pattern-hold-over-the-years" class="level2"><h2 class="anchored" data-anchor-id="does-the-pattern-hold-over-the-years">Does the pattern hold over the years?</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="fu">count</span>(intake_year, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="fu">group_by</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> adoption_percent, <span class="at">color =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>    <span class="at">title =</span> <span class="st">"Adoption rates rose a lot after 2018"</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2"></a>  <span class="fu">count</span>(intake_year, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3"></a>  <span class="fu">group_by</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> adoption_percent, <span class="at">color =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-10"><a href="#cb6-10"></a>    <span class="at">title =</span> <span class="st">"Adoption rates rose a lot after 2018"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
+<span id="cb6-14"><a href="#cb6-14"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -536,21 +533,21 @@ cookieconsent.run({
 </div>
 <p>Adoption rates were only about 12% for both animals in 2017 and 2018, then rose to about 39% for cats and 42% for dogs in 2022. This change over the years is much bigger than the differences between seasons, so I checked whether the winter pattern still shows up in recent years.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">filter</span>(intake_year <span class="sc">&gt;=</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>    <span class="at">title =</span> <span class="st">"Winter is still the lowest season in 2022-2024"</span>,</span>
-<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a>  <span class="fu">filter</span>(intake_year <span class="sc">&gt;=</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-10"><a href="#cb7-10"></a>    <span class="at">title =</span> <span class="st">"Winter is still the lowest season in 2022-2024"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
+<span id="cb7-12"><a href="#cb7-12"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb7-13"><a href="#cb7-13"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb7-14"><a href="#cb7-14"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
@@ -562,18 +559,18 @@ cookieconsent.run({
 </section><section id="why-was-2022-the-peak" class="level2"><h2 class="anchored" data-anchor-id="why-was-2022-the-peak">Why was 2022 the peak?</h2>
 <p>After our progress presentation, we looked into why adoption rates peaked in 2022. First, I checked how many animals came into the shelter each year.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">count</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> n, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>    <span class="at">title =</span> <span class="st">"Intakes dropped in 2020-2021, then came back"</span>,</span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2"></a>  <span class="fu">count</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> n, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-7"><a href="#cb8-7"></a>    <span class="at">title =</span> <span class="st">"Intakes dropped in 2020-2021, then came back"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
+<span id="cb8-10"><a href="#cb8-10"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb8-11"><a href="#cb8-11"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
@@ -584,27 +581,27 @@ cookieconsent.run({
 <p>Before 2020, the shelter took in about 3,500 cats and dogs a year. That dropped to about 1,800 in 2020 and 1,300 in 2021, probably because of COVID, then came back to about 2,800 in 2022.</p>
 <p>Next, I checked whether the way animals left the shelter changed over the years.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>  <span class="fu">count</span>(intake_year, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>  <span class="fu">group_by</span>(intake_year) <span class="sc">|&gt;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> percent, <span class="at">color =</span> outcome_type)) <span class="sc">+</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2022</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"adoption"</span> <span class="ot">=</span> <span class="st">"#1B9E77"</span>,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a>                                <span class="st">"euthanasia"</span> <span class="ot">=</span> <span class="st">"#D95F02"</span>,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>                                <span class="st">"transfer"</span> <span class="ot">=</span> <span class="st">"#7570B3"</span>)) <span class="sc">+</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>    <span class="at">title =</span> <span class="st">"After 2019: more adoptions, fewer transfers"</span>,</span>
-<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>    <span class="at">y =</span> <span class="st">"Share of cats and dogs (%)"</span>,</span>
-<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a>    <span class="at">color =</span> <span class="st">"Outcome"</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-label="21"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3"></a>  <span class="fu">count</span>(intake_year, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4"></a>  <span class="fu">group_by</span>(intake_year) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> percent, <span class="at">color =</span> outcome_type)) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2022</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
+<span id="cb9-12"><a href="#cb9-12"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"adoption"</span> <span class="ot">=</span> <span class="st">"#1B9E77"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13"></a>                                <span class="st">"euthanasia"</span> <span class="ot">=</span> <span class="st">"#D95F02"</span>,</span>
+<span id="cb9-14"><a href="#cb9-14"></a>                                <span class="st">"transfer"</span> <span class="ot">=</span> <span class="st">"#7570B3"</span>)) <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-16"><a href="#cb9-16"></a>    <span class="at">title =</span> <span class="st">"After 2019: more adoptions, fewer transfers"</span>,</span>
+<span id="cb9-17"><a href="#cb9-17"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb9-18"><a href="#cb9-18"></a>    <span class="at">y =</span> <span class="st">"Share of cats and dogs (%)"</span>,</span>
+<span id="cb9-19"><a href="#cb9-19"></a>    <span class="at">color =</span> <span class="st">"Outcome"</span></span>
+<span id="cb9-20"><a href="#cb9-20"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member2_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
@@ -614,9 +611,9 @@ cookieconsent.run({
 </div>
 <p>Before 2020, about a quarter of cats and dogs were transferred to other organizations. By 2022, only about 9% were, while the share adopted rose to about 40%. So more animals were adopted directly from the Long Beach shelter instead of being sent somewhere else.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">count</span>(<span class="at">adoption_year =</span> <span class="fu">year</span>(outcome_date))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3"></a>  <span class="fu">count</span>(<span class="at">adoption_year =</span> <span class="fu">year</span>(outcome_date))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 2
   adoption_year     n
@@ -742,16 +739,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1116,179 +1113,179 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Daniel D"</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a><span class="fu">## Question</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>How do adoption rates for cats and dogs change by season at the Long Beach animal shelter?</span>
-<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-label="9"></a><span class="in">```{r}</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-label="10"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-label="11"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
-<span id="cb12-14"><a href="#cb12-14" aria-label="12"></a></span>
-<span id="cb12-15"><a href="#cb12-15" aria-label="13"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-label="14"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-label="15"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb12-18"><a href="#cb12-18" aria-label="16"></a>    <span class="at">intake_month =</span> <span class="fu">month</span>(intake_date, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb12-19"><a href="#cb12-19" aria-label="17"></a>    <span class="at">intake_year =</span> <span class="fu">year</span>(intake_date),</span>
-<span id="cb12-20"><a href="#cb12-20" aria-label="18"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(</span>
-<span id="cb12-21"><a href="#cb12-21" aria-label="19"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Jan"</span>, <span class="st">"Feb"</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
-<span id="cb12-22"><a href="#cb12-22" aria-label="20"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>) <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
-<span id="cb12-23"><a href="#cb12-23" aria-label="21"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Jun"</span>, <span class="st">"Jul"</span>, <span class="st">"Aug"</span>) <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
-<span id="cb12-24"><a href="#cb12-24" aria-label="22"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>) <span class="sc">~</span> <span class="st">"Fall"</span></span>
-<span id="cb12-25"><a href="#cb12-25" aria-label="23"></a>    ),</span>
-<span id="cb12-26"><a href="#cb12-26" aria-label="24"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Winter"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>))</span>
-<span id="cb12-27"><a href="#cb12-27" aria-label="25"></a>  )</span>
-<span id="cb12-28"><a href="#cb12-28" aria-label="26"></a><span class="in">```</span></span>
-<span id="cb12-29"><a href="#cb12-29" aria-label="27"></a></span>
-<span id="cb12-30"><a href="#cb12-30" aria-label="28"></a>I grouped animals by the month they arrived at the shelter (<span class="in">`intake_date`</span>) and used that to create a season variable.</span>
-<span id="cb12-31"><a href="#cb12-31" aria-label="29"></a></span>
-<span id="cb12-32"><a href="#cb12-32" aria-label="30"></a><span class="fu">## When do animals arrive?</span></span>
-<span id="cb12-33"><a href="#cb12-33" aria-label="31"></a></span>
-<span id="cb12-36"><a href="#cb12-36" aria-label="32"></a><span class="in">```{r}</span></span>
-<span id="cb12-37"><a href="#cb12-37" aria-label="33"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-38"><a href="#cb12-38" aria-label="34"></a>  <span class="fu">count</span>(animal_type, intake_month) <span class="sc">|&gt;</span></span>
-<span id="cb12-39"><a href="#cb12-39" aria-label="35"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_month, <span class="at">y =</span> n, <span class="at">color =</span> animal_type, <span class="at">group =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb12-40"><a href="#cb12-40" aria-label="36"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-41"><a href="#cb12-41" aria-label="37"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb12-42"><a href="#cb12-42" aria-label="38"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-43"><a href="#cb12-43" aria-label="39"></a>    <span class="at">title =</span> <span class="st">"Cat intakes spike in late spring"</span>,</span>
-<span id="cb12-44"><a href="#cb12-44" aria-label="40"></a>    <span class="at">x =</span> <span class="st">"Month of intake"</span>,</span>
-<span id="cb12-45"><a href="#cb12-45" aria-label="41"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
-<span id="cb12-46"><a href="#cb12-46" aria-label="42"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
-<span id="cb12-47"><a href="#cb12-47" aria-label="43"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-48"><a href="#cb12-48" aria-label="44"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-49"><a href="#cb12-49" aria-label="45"></a><span class="in">```</span></span>
-<span id="cb12-50"><a href="#cb12-50" aria-label="46"></a></span>
-<span id="cb12-51"><a href="#cb12-51" aria-label="47"></a>Dog intakes stay fairly steady all year, at about 700 to 900 per month. Cat intakes jump from about 600 in winter to about 1,800 in May and June, probably because of kitten season. This means the shelter has many more cats to place in late spring and summer.</span>
-<span id="cb12-52"><a href="#cb12-52" aria-label="48"></a></span>
-<span id="cb12-53"><a href="#cb12-53" aria-label="49"></a><span class="fu">## Adoption rates by season</span></span>
-<span id="cb12-54"><a href="#cb12-54" aria-label="50"></a></span>
-<span id="cb12-57"><a href="#cb12-57" aria-label="51"></a><span class="in">```{r}</span></span>
-<span id="cb12-58"><a href="#cb12-58" aria-label="52"></a>season_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-59"><a href="#cb12-59" aria-label="53"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-60"><a href="#cb12-60" aria-label="54"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-61"><a href="#cb12-61" aria-label="55"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb12-62"><a href="#cb12-62" aria-label="56"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
-<span id="cb12-63"><a href="#cb12-63" aria-label="57"></a></span>
-<span id="cb12-64"><a href="#cb12-64" aria-label="58"></a>season_adoption</span>
-<span id="cb12-65"><a href="#cb12-65" aria-label="59"></a></span>
-<span id="cb12-66"><a href="#cb12-66" aria-label="60"></a>season_adoption <span class="sc">|&gt;</span></span>
-<span id="cb12-67"><a href="#cb12-67" aria-label="61"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb12-68"><a href="#cb12-68" aria-label="62"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb12-69"><a href="#cb12-69" aria-label="63"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-70"><a href="#cb12-70" aria-label="64"></a>    <span class="at">title =</span> <span class="st">"Animals arriving in winter were adopted the least"</span>,</span>
-<span id="cb12-71"><a href="#cb12-71" aria-label="65"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
-<span id="cb12-72"><a href="#cb12-72" aria-label="66"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb12-73"><a href="#cb12-73" aria-label="67"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb12-74"><a href="#cb12-74" aria-label="68"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-75"><a href="#cb12-75" aria-label="69"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-76"><a href="#cb12-76" aria-label="70"></a><span class="in">```</span></span>
-<span id="cb12-77"><a href="#cb12-77" aria-label="71"></a></span>
-<span id="cb12-78"><a href="#cb12-78" aria-label="72"></a>For both cats and dogs, animals that arrived in winter had the lowest adoption rate (22.1% for cats and 22.7% for dogs). Dogs did best in summer (29.3%) and cats did best in fall (26.1%). Dogs had a higher adoption rate than cats in every season, but the gap was largest in summer.</span>
-<span id="cb12-79"><a href="#cb12-79" aria-label="73"></a></span>
-<span id="cb12-80"><a href="#cb12-80" aria-label="74"></a><span class="fu">## Does the pattern hold over the years?</span></span>
-<span id="cb12-81"><a href="#cb12-81" aria-label="75"></a></span>
-<span id="cb12-84"><a href="#cb12-84" aria-label="76"></a><span class="in">```{r}</span></span>
-<span id="cb12-85"><a href="#cb12-85" aria-label="77"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-86"><a href="#cb12-86" aria-label="78"></a>  <span class="fu">count</span>(intake_year, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-87"><a href="#cb12-87" aria-label="79"></a>  <span class="fu">group_by</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-88"><a href="#cb12-88" aria-label="80"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb12-89"><a href="#cb12-89" aria-label="81"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb12-90"><a href="#cb12-90" aria-label="82"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> adoption_percent, <span class="at">color =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb12-91"><a href="#cb12-91" aria-label="83"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-92"><a href="#cb12-92" aria-label="84"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb12-93"><a href="#cb12-93" aria-label="85"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-94"><a href="#cb12-94" aria-label="86"></a>    <span class="at">title =</span> <span class="st">"Adoption rates rose a lot after 2018"</span>,</span>
-<span id="cb12-95"><a href="#cb12-95" aria-label="87"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb12-96"><a href="#cb12-96" aria-label="88"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb12-97"><a href="#cb12-97" aria-label="89"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
-<span id="cb12-98"><a href="#cb12-98" aria-label="90"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-99"><a href="#cb12-99" aria-label="91"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-100"><a href="#cb12-100" aria-label="92"></a><span class="in">```</span></span>
-<span id="cb12-101"><a href="#cb12-101" aria-label="93"></a></span>
-<span id="cb12-102"><a href="#cb12-102" aria-label="94"></a>Adoption rates were only about 12% for both animals in 2017 and 2018, then rose to about 39% for cats and 42% for dogs in 2022. This change over the years is much bigger than the differences between seasons, so I checked whether the winter pattern still shows up in recent years.</span>
-<span id="cb12-103"><a href="#cb12-103" aria-label="95"></a></span>
-<span id="cb12-106"><a href="#cb12-106" aria-label="96"></a><span class="in">```{r}</span></span>
-<span id="cb12-107"><a href="#cb12-107" aria-label="97"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-108"><a href="#cb12-108" aria-label="98"></a>  <span class="fu">filter</span>(intake_year <span class="sc">&gt;=</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span></span>
-<span id="cb12-109"><a href="#cb12-109" aria-label="99"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-110"><a href="#cb12-110" aria-label="100"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-111"><a href="#cb12-111" aria-label="101"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb12-112"><a href="#cb12-112" aria-label="102"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb12-113"><a href="#cb12-113" aria-label="103"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb12-114"><a href="#cb12-114" aria-label="104"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb12-115"><a href="#cb12-115" aria-label="105"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-116"><a href="#cb12-116" aria-label="106"></a>    <span class="at">title =</span> <span class="st">"Winter is still the lowest season in 2022-2024"</span>,</span>
-<span id="cb12-117"><a href="#cb12-117" aria-label="107"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
-<span id="cb12-118"><a href="#cb12-118" aria-label="108"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
-<span id="cb12-119"><a href="#cb12-119" aria-label="109"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb12-120"><a href="#cb12-120" aria-label="110"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-121"><a href="#cb12-121" aria-label="111"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-122"><a href="#cb12-122" aria-label="112"></a><span class="in">```</span></span>
-<span id="cb12-123"><a href="#cb12-123" aria-label="113"></a></span>
-<span id="cb12-124"><a href="#cb12-124" aria-label="114"></a>From 2022 to 2024, winter was still clearly the lowest season (26.9% for cats and 32.1% for dogs), while the other seasons were all around 35% to 46%. So the seasonal pattern is not just caused by the change over the years. In our final report, we should mention the yearly trend when we talk about seasons.</span>
-<span id="cb12-125"><a href="#cb12-125" aria-label="115"></a></span>
-<span id="cb12-126"><a href="#cb12-126" aria-label="116"></a><span class="fu">## Why was 2022 the peak?</span></span>
-<span id="cb12-127"><a href="#cb12-127" aria-label="117"></a></span>
-<span id="cb12-128"><a href="#cb12-128" aria-label="118"></a>After our progress presentation, we looked into why adoption rates peaked in 2022. First, I checked how many animals came into the shelter each year.</span>
-<span id="cb12-129"><a href="#cb12-129" aria-label="119"></a></span>
-<span id="cb12-132"><a href="#cb12-132" aria-label="120"></a><span class="in">```{r}</span></span>
-<span id="cb12-133"><a href="#cb12-133" aria-label="121"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-134"><a href="#cb12-134" aria-label="122"></a>  <span class="fu">count</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-135"><a href="#cb12-135" aria-label="123"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> n, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
-<span id="cb12-136"><a href="#cb12-136" aria-label="124"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb12-137"><a href="#cb12-137" aria-label="125"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
-<span id="cb12-138"><a href="#cb12-138" aria-label="126"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-139"><a href="#cb12-139" aria-label="127"></a>    <span class="at">title =</span> <span class="st">"Intakes dropped in 2020-2021, then came back"</span>,</span>
-<span id="cb12-140"><a href="#cb12-140" aria-label="128"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb12-141"><a href="#cb12-141" aria-label="129"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
-<span id="cb12-142"><a href="#cb12-142" aria-label="130"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
-<span id="cb12-143"><a href="#cb12-143" aria-label="131"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-144"><a href="#cb12-144" aria-label="132"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-145"><a href="#cb12-145" aria-label="133"></a><span class="in">```</span></span>
-<span id="cb12-146"><a href="#cb12-146" aria-label="134"></a></span>
-<span id="cb12-147"><a href="#cb12-147" aria-label="135"></a>Before 2020, the shelter took in about 3,500 cats and dogs a year. That dropped to about 1,800 in 2020 and 1,300 in 2021, probably because of COVID, then came back to about 2,800 in 2022.</span>
-<span id="cb12-148"><a href="#cb12-148" aria-label="136"></a></span>
-<span id="cb12-149"><a href="#cb12-149" aria-label="137"></a>Next, I checked whether the way animals left the shelter changed over the years.</span>
-<span id="cb12-150"><a href="#cb12-150" aria-label="138"></a></span>
-<span id="cb12-153"><a href="#cb12-153" aria-label="139"></a><span class="in">```{r}</span></span>
-<span id="cb12-154"><a href="#cb12-154" aria-label="140"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-155"><a href="#cb12-155" aria-label="141"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
-<span id="cb12-156"><a href="#cb12-156" aria-label="142"></a>  <span class="fu">count</span>(intake_year, outcome_type) <span class="sc">|&gt;</span></span>
-<span id="cb12-157"><a href="#cb12-157" aria-label="143"></a>  <span class="fu">group_by</span>(intake_year) <span class="sc">|&gt;</span></span>
-<span id="cb12-158"><a href="#cb12-158" aria-label="144"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb12-159"><a href="#cb12-159" aria-label="145"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb12-160"><a href="#cb12-160" aria-label="146"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> percent, <span class="at">color =</span> outcome_type)) <span class="sc">+</span></span>
-<span id="cb12-161"><a href="#cb12-161" aria-label="147"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-162"><a href="#cb12-162" aria-label="148"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb12-163"><a href="#cb12-163" aria-label="149"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2022</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
-<span id="cb12-164"><a href="#cb12-164" aria-label="150"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
-<span id="cb12-165"><a href="#cb12-165" aria-label="151"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"adoption"</span> <span class="ot">=</span> <span class="st">"#1B9E77"</span>,</span>
-<span id="cb12-166"><a href="#cb12-166" aria-label="152"></a>                                <span class="st">"euthanasia"</span> <span class="ot">=</span> <span class="st">"#D95F02"</span>,</span>
-<span id="cb12-167"><a href="#cb12-167" aria-label="153"></a>                                <span class="st">"transfer"</span> <span class="ot">=</span> <span class="st">"#7570B3"</span>)) <span class="sc">+</span></span>
-<span id="cb12-168"><a href="#cb12-168" aria-label="154"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-169"><a href="#cb12-169" aria-label="155"></a>    <span class="at">title =</span> <span class="st">"After 2019: more adoptions, fewer transfers"</span>,</span>
-<span id="cb12-170"><a href="#cb12-170" aria-label="156"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
-<span id="cb12-171"><a href="#cb12-171" aria-label="157"></a>    <span class="at">y =</span> <span class="st">"Share of cats and dogs (%)"</span>,</span>
-<span id="cb12-172"><a href="#cb12-172" aria-label="158"></a>    <span class="at">color =</span> <span class="st">"Outcome"</span></span>
-<span id="cb12-173"><a href="#cb12-173" aria-label="159"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-174"><a href="#cb12-174" aria-label="160"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb12-175"><a href="#cb12-175" aria-label="161"></a><span class="in">```</span></span>
-<span id="cb12-176"><a href="#cb12-176" aria-label="162"></a></span>
-<span id="cb12-177"><a href="#cb12-177" aria-label="163"></a>Before 2020, about a quarter of cats and dogs were transferred to other organizations. By 2022, only about 9% were, while the share adopted rose to about 40%. So more animals were adopted directly from the Long Beach shelter instead of being sent somewhere else.</span>
-<span id="cb12-178"><a href="#cb12-178" aria-label="164"></a></span>
-<span id="cb12-181"><a href="#cb12-181" aria-label="165"></a><span class="in">```{r}</span></span>
-<span id="cb12-182"><a href="#cb12-182" aria-label="166"></a>cats_dogs <span class="sc">|&gt;</span></span>
-<span id="cb12-183"><a href="#cb12-183" aria-label="167"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb12-184"><a href="#cb12-184" aria-label="168"></a>  <span class="fu">count</span>(<span class="at">adoption_year =</span> <span class="fu">year</span>(outcome_date))</span>
-<span id="cb12-185"><a href="#cb12-185" aria-label="169"></a><span class="in">```</span></span>
-<span id="cb12-186"><a href="#cb12-186" aria-label="170"></a></span>
-<span id="cb12-187"><a href="#cb12-187" aria-label="171"></a>The number of cat and dog adoptions went from about 430 in 2018 to about 1,100 in 2022. This matches a <span class="co">[</span><span class="ot">press release from the City of Long Beach</span><span class="co">](https://www.longbeach.gov/press-releases/long-beach-animal-care-services-hits-highest-adoption-rate-ever-surpasses-2024--strategic-plan-goal/)</span>, which reported 1,968 pets placed into homes in 2022 (including other placements such as foster homes), the highest ever and 194% more than in 2018. The City credits more community outreach, offsite adoption events, and new staff positions. This was not a national trend: <span class="co">[</span><span class="ot">Best Friends Animal Society's national data</span><span class="co">](https://network.bestfriends.org/sites/default/files/2023-07/2022%20Data%20Set%20Webinar.pdf)</span> shows that shelter adoptions stalled across the U.S. in 2022. Our data can't prove the exact cause, but the timing lines up with these local changes.</span>
-<span id="cb12-188"><a href="#cb12-188" aria-label="172"></a></span>
-<span id="cb12-189"><a href="#cb12-189" aria-label="173"></a>Data source: <span class="co">[</span><span class="ot">Long Beach Animal Shelter data from TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04)</span>.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1"></a><span class="co">---</span></span>
+<span id="cb12-2"><a href="#cb12-2"></a><span class="an">title:</span><span class="co"> "Daniel D"</span></span>
+<span id="cb12-3"><a href="#cb12-3"></a><span class="co">---</span></span>
+<span id="cb12-4"><a href="#cb12-4"></a></span>
+<span id="cb12-5"><a href="#cb12-5"></a><span class="fu">## Question</span></span>
+<span id="cb12-6"><a href="#cb12-6"></a></span>
+<span id="cb12-7"><a href="#cb12-7"></a>How do adoption rates for cats and dogs change by season at the Long Beach animal shelter?</span>
+<span id="cb12-8"><a href="#cb12-8"></a></span>
+<span id="cb12-11"><a href="#cb12-11"></a><span class="in">```{r}</span></span>
+<span id="cb12-12"><a href="#cb12-12"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb12-13"><a href="#cb12-13"></a>longbeach <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-04/longbeach.csv"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14"></a></span>
+<span id="cb12-15"><a href="#cb12-15"></a>cats_dogs <span class="ot">&lt;-</span> longbeach <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a href="#cb12-16"></a>  <span class="fu">filter</span>(animal_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-17"><a href="#cb12-17"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-18"><a href="#cb12-18"></a>    <span class="at">intake_month =</span> <span class="fu">month</span>(intake_date, <span class="at">label =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb12-19"><a href="#cb12-19"></a>    <span class="at">intake_year =</span> <span class="fu">year</span>(intake_date),</span>
+<span id="cb12-20"><a href="#cb12-20"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(</span>
+<span id="cb12-21"><a href="#cb12-21"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Jan"</span>, <span class="st">"Feb"</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
+<span id="cb12-22"><a href="#cb12-22"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>) <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
+<span id="cb12-23"><a href="#cb12-23"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Jun"</span>, <span class="st">"Jul"</span>, <span class="st">"Aug"</span>) <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
+<span id="cb12-24"><a href="#cb12-24"></a>      intake_month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>) <span class="sc">~</span> <span class="st">"Fall"</span></span>
+<span id="cb12-25"><a href="#cb12-25"></a>    ),</span>
+<span id="cb12-26"><a href="#cb12-26"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Winter"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>))</span>
+<span id="cb12-27"><a href="#cb12-27"></a>  )</span>
+<span id="cb12-28"><a href="#cb12-28"></a><span class="in">```</span></span>
+<span id="cb12-29"><a href="#cb12-29"></a></span>
+<span id="cb12-30"><a href="#cb12-30"></a>I grouped animals by the month they arrived at the shelter (<span class="in">`intake_date`</span>) and used that to create a season variable.</span>
+<span id="cb12-31"><a href="#cb12-31"></a></span>
+<span id="cb12-32"><a href="#cb12-32"></a><span class="fu">## When do animals arrive?</span></span>
+<span id="cb12-33"><a href="#cb12-33"></a></span>
+<span id="cb12-36"><a href="#cb12-36"></a><span class="in">```{r}</span></span>
+<span id="cb12-37"><a href="#cb12-37"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-38"><a href="#cb12-38"></a>  <span class="fu">count</span>(animal_type, intake_month) <span class="sc">|&gt;</span></span>
+<span id="cb12-39"><a href="#cb12-39"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_month, <span class="at">y =</span> n, <span class="at">color =</span> animal_type, <span class="at">group =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb12-40"><a href="#cb12-40"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-41"><a href="#cb12-41"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb12-42"><a href="#cb12-42"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-43"><a href="#cb12-43"></a>    <span class="at">title =</span> <span class="st">"Cat intakes spike in late spring"</span>,</span>
+<span id="cb12-44"><a href="#cb12-44"></a>    <span class="at">x =</span> <span class="st">"Month of intake"</span>,</span>
+<span id="cb12-45"><a href="#cb12-45"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
+<span id="cb12-46"><a href="#cb12-46"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
+<span id="cb12-47"><a href="#cb12-47"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-48"><a href="#cb12-48"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-49"><a href="#cb12-49"></a><span class="in">```</span></span>
+<span id="cb12-50"><a href="#cb12-50"></a></span>
+<span id="cb12-51"><a href="#cb12-51"></a>Dog intakes stay fairly steady all year, at about 700 to 900 per month. Cat intakes jump from about 600 in winter to about 1,800 in May and June, probably because of kitten season. This means the shelter has many more cats to place in late spring and summer.</span>
+<span id="cb12-52"><a href="#cb12-52"></a></span>
+<span id="cb12-53"><a href="#cb12-53"></a><span class="fu">## Adoption rates by season</span></span>
+<span id="cb12-54"><a href="#cb12-54"></a></span>
+<span id="cb12-57"><a href="#cb12-57"></a><span class="in">```{r}</span></span>
+<span id="cb12-58"><a href="#cb12-58"></a>season_adoption <span class="ot">&lt;-</span> cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-59"><a href="#cb12-59"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-60"><a href="#cb12-60"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-61"><a href="#cb12-61"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb12-62"><a href="#cb12-62"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>)</span>
+<span id="cb12-63"><a href="#cb12-63"></a></span>
+<span id="cb12-64"><a href="#cb12-64"></a>season_adoption</span>
+<span id="cb12-65"><a href="#cb12-65"></a></span>
+<span id="cb12-66"><a href="#cb12-66"></a>season_adoption <span class="sc">|&gt;</span></span>
+<span id="cb12-67"><a href="#cb12-67"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb12-68"><a href="#cb12-68"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb12-69"><a href="#cb12-69"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-70"><a href="#cb12-70"></a>    <span class="at">title =</span> <span class="st">"Animals arriving in winter were adopted the least"</span>,</span>
+<span id="cb12-71"><a href="#cb12-71"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
+<span id="cb12-72"><a href="#cb12-72"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb12-73"><a href="#cb12-73"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb12-74"><a href="#cb12-74"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-75"><a href="#cb12-75"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-76"><a href="#cb12-76"></a><span class="in">```</span></span>
+<span id="cb12-77"><a href="#cb12-77"></a></span>
+<span id="cb12-78"><a href="#cb12-78"></a>For both cats and dogs, animals that arrived in winter had the lowest adoption rate (22.1% for cats and 22.7% for dogs). Dogs did best in summer (29.3%) and cats did best in fall (26.1%). Dogs had a higher adoption rate than cats in every season, but the gap was largest in summer.</span>
+<span id="cb12-79"><a href="#cb12-79"></a></span>
+<span id="cb12-80"><a href="#cb12-80"></a><span class="fu">## Does the pattern hold over the years?</span></span>
+<span id="cb12-81"><a href="#cb12-81"></a></span>
+<span id="cb12-84"><a href="#cb12-84"></a><span class="in">```{r}</span></span>
+<span id="cb12-85"><a href="#cb12-85"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-86"><a href="#cb12-86"></a>  <span class="fu">count</span>(intake_year, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-87"><a href="#cb12-87"></a>  <span class="fu">group_by</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-88"><a href="#cb12-88"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb12-89"><a href="#cb12-89"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-90"><a href="#cb12-90"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> adoption_percent, <span class="at">color =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb12-91"><a href="#cb12-91"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-92"><a href="#cb12-92"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb12-93"><a href="#cb12-93"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-94"><a href="#cb12-94"></a>    <span class="at">title =</span> <span class="st">"Adoption rates rose a lot after 2018"</span>,</span>
+<span id="cb12-95"><a href="#cb12-95"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb12-96"><a href="#cb12-96"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb12-97"><a href="#cb12-97"></a>    <span class="at">color =</span> <span class="st">"Animal type"</span></span>
+<span id="cb12-98"><a href="#cb12-98"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-99"><a href="#cb12-99"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-100"><a href="#cb12-100"></a><span class="in">```</span></span>
+<span id="cb12-101"><a href="#cb12-101"></a></span>
+<span id="cb12-102"><a href="#cb12-102"></a>Adoption rates were only about 12% for both animals in 2017 and 2018, then rose to about 39% for cats and 42% for dogs in 2022. This change over the years is much bigger than the differences between seasons, so I checked whether the winter pattern still shows up in recent years.</span>
+<span id="cb12-103"><a href="#cb12-103"></a></span>
+<span id="cb12-106"><a href="#cb12-106"></a><span class="in">```{r}</span></span>
+<span id="cb12-107"><a href="#cb12-107"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-108"><a href="#cb12-108"></a>  <span class="fu">filter</span>(intake_year <span class="sc">&gt;=</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-109"><a href="#cb12-109"></a>  <span class="fu">count</span>(season, animal_type, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-110"><a href="#cb12-110"></a>  <span class="fu">group_by</span>(season, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-111"><a href="#cb12-111"></a>  <span class="fu">mutate</span>(<span class="at">adoption_percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb12-112"><a href="#cb12-112"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-113"><a href="#cb12-113"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> adoption_percent, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb12-114"><a href="#cb12-114"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb12-115"><a href="#cb12-115"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-116"><a href="#cb12-116"></a>    <span class="at">title =</span> <span class="st">"Winter is still the lowest season in 2022-2024"</span>,</span>
+<span id="cb12-117"><a href="#cb12-117"></a>    <span class="at">x =</span> <span class="st">"Season of intake"</span>,</span>
+<span id="cb12-118"><a href="#cb12-118"></a>    <span class="at">y =</span> <span class="st">"Adoption rate (%)"</span>,</span>
+<span id="cb12-119"><a href="#cb12-119"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb12-120"><a href="#cb12-120"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-121"><a href="#cb12-121"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-122"><a href="#cb12-122"></a><span class="in">```</span></span>
+<span id="cb12-123"><a href="#cb12-123"></a></span>
+<span id="cb12-124"><a href="#cb12-124"></a>From 2022 to 2024, winter was still clearly the lowest season (26.9% for cats and 32.1% for dogs), while the other seasons were all around 35% to 46%. So the seasonal pattern is not just caused by the change over the years. In our final report, we should mention the yearly trend when we talk about seasons.</span>
+<span id="cb12-125"><a href="#cb12-125"></a></span>
+<span id="cb12-126"><a href="#cb12-126"></a><span class="fu">## Why was 2022 the peak?</span></span>
+<span id="cb12-127"><a href="#cb12-127"></a></span>
+<span id="cb12-128"><a href="#cb12-128"></a>After our progress presentation, we looked into why adoption rates peaked in 2022. First, I checked how many animals came into the shelter each year.</span>
+<span id="cb12-129"><a href="#cb12-129"></a></span>
+<span id="cb12-132"><a href="#cb12-132"></a><span class="in">```{r}</span></span>
+<span id="cb12-133"><a href="#cb12-133"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-134"><a href="#cb12-134"></a>  <span class="fu">count</span>(intake_year, animal_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-135"><a href="#cb12-135"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> n, <span class="at">fill =</span> animal_type)) <span class="sc">+</span></span>
+<span id="cb12-136"><a href="#cb12-136"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb12-137"><a href="#cb12-137"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
+<span id="cb12-138"><a href="#cb12-138"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-139"><a href="#cb12-139"></a>    <span class="at">title =</span> <span class="st">"Intakes dropped in 2020-2021, then came back"</span>,</span>
+<span id="cb12-140"><a href="#cb12-140"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb12-141"><a href="#cb12-141"></a>    <span class="at">y =</span> <span class="st">"Number of animals"</span>,</span>
+<span id="cb12-142"><a href="#cb12-142"></a>    <span class="at">fill =</span> <span class="st">"Animal type"</span></span>
+<span id="cb12-143"><a href="#cb12-143"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-144"><a href="#cb12-144"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-145"><a href="#cb12-145"></a><span class="in">```</span></span>
+<span id="cb12-146"><a href="#cb12-146"></a></span>
+<span id="cb12-147"><a href="#cb12-147"></a>Before 2020, the shelter took in about 3,500 cats and dogs a year. That dropped to about 1,800 in 2020 and 1,300 in 2021, probably because of COVID, then came back to about 2,800 in 2022.</span>
+<span id="cb12-148"><a href="#cb12-148"></a></span>
+<span id="cb12-149"><a href="#cb12-149"></a>Next, I checked whether the way animals left the shelter changed over the years.</span>
+<span id="cb12-150"><a href="#cb12-150"></a></span>
+<span id="cb12-153"><a href="#cb12-153"></a><span class="in">```{r}</span></span>
+<span id="cb12-154"><a href="#cb12-154"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-155"><a href="#cb12-155"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(outcome_type)) <span class="sc">|&gt;</span></span>
+<span id="cb12-156"><a href="#cb12-156"></a>  <span class="fu">count</span>(intake_year, outcome_type) <span class="sc">|&gt;</span></span>
+<span id="cb12-157"><a href="#cb12-157"></a>  <span class="fu">group_by</span>(intake_year) <span class="sc">|&gt;</span></span>
+<span id="cb12-158"><a href="#cb12-158"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb12-159"><a href="#cb12-159"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"adoption"</span>, <span class="st">"transfer"</span>, <span class="st">"euthanasia"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-160"><a href="#cb12-160"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> intake_year, <span class="at">y =</span> percent, <span class="at">color =</span> outcome_type)) <span class="sc">+</span></span>
+<span id="cb12-161"><a href="#cb12-161"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-162"><a href="#cb12-162"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb12-163"><a href="#cb12-163"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2022</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb12-164"><a href="#cb12-164"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span>) <span class="sc">+</span></span>
+<span id="cb12-165"><a href="#cb12-165"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"adoption"</span> <span class="ot">=</span> <span class="st">"#1B9E77"</span>,</span>
+<span id="cb12-166"><a href="#cb12-166"></a>                                <span class="st">"euthanasia"</span> <span class="ot">=</span> <span class="st">"#D95F02"</span>,</span>
+<span id="cb12-167"><a href="#cb12-167"></a>                                <span class="st">"transfer"</span> <span class="ot">=</span> <span class="st">"#7570B3"</span>)) <span class="sc">+</span></span>
+<span id="cb12-168"><a href="#cb12-168"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-169"><a href="#cb12-169"></a>    <span class="at">title =</span> <span class="st">"After 2019: more adoptions, fewer transfers"</span>,</span>
+<span id="cb12-170"><a href="#cb12-170"></a>    <span class="at">x =</span> <span class="st">"Year of intake"</span>,</span>
+<span id="cb12-171"><a href="#cb12-171"></a>    <span class="at">y =</span> <span class="st">"Share of cats and dogs (%)"</span>,</span>
+<span id="cb12-172"><a href="#cb12-172"></a>    <span class="at">color =</span> <span class="st">"Outcome"</span></span>
+<span id="cb12-173"><a href="#cb12-173"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-174"><a href="#cb12-174"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-175"><a href="#cb12-175"></a><span class="in">```</span></span>
+<span id="cb12-176"><a href="#cb12-176"></a></span>
+<span id="cb12-177"><a href="#cb12-177"></a>Before 2020, about a quarter of cats and dogs were transferred to other organizations. By 2022, only about 9% were, while the share adopted rose to about 40%. So more animals were adopted directly from the Long Beach shelter instead of being sent somewhere else.</span>
+<span id="cb12-178"><a href="#cb12-178"></a></span>
+<span id="cb12-181"><a href="#cb12-181"></a><span class="in">```{r}</span></span>
+<span id="cb12-182"><a href="#cb12-182"></a>cats_dogs <span class="sc">|&gt;</span></span>
+<span id="cb12-183"><a href="#cb12-183"></a>  <span class="fu">filter</span>(outcome_type <span class="sc">==</span> <span class="st">"adoption"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-184"><a href="#cb12-184"></a>  <span class="fu">count</span>(<span class="at">adoption_year =</span> <span class="fu">year</span>(outcome_date))</span>
+<span id="cb12-185"><a href="#cb12-185"></a><span class="in">```</span></span>
+<span id="cb12-186"><a href="#cb12-186"></a></span>
+<span id="cb12-187"><a href="#cb12-187"></a>The number of cat and dog adoptions went from about 430 in 2018 to about 1,100 in 2022. This matches a <span class="co">[</span><span class="ot">press release from the City of Long Beach</span><span class="co">](https://www.longbeach.gov/press-releases/long-beach-animal-care-services-hits-highest-adoption-rate-ever-surpasses-2024--strategic-plan-goal/)</span>, which reported 1,968 pets placed into homes in 2022 (including other placements such as foster homes), the highest ever and 194% more than in 2018. The City credits more community outreach, offsite adoption events, and new staff positions. This was not a national trend: <span class="co">[</span><span class="ot">Best Friends Animal Society's national data</span><span class="co">](https://network.bestfriends.org/sites/default/files/2023-07/2022%20Data%20Set%20Webinar.pdf)</span> shows that shelter adoptions stalled across the U.S. in 2022. Our data can't prove the exact cause, but the timing lines up with these local changes.</span>
+<span id="cb12-188"><a href="#cb12-188"></a></span>
+<span id="cb12-189"><a href="#cb12-189"></a>Data source: <span class="co">[</span><span class="ot">Long Beach Animal Shelter data from TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-04)</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
